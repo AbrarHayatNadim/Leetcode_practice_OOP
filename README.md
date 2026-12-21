@@ -15,7 +15,7 @@ A public 300-problem Python and Java study workspace for CS / ML PhD interviews.
 
 ## Bengali complexity classroom
 
-Open **Complexity (বাংলা)** to study 23 lessons with worked examples, Python and Java snippets, correctness proofs, a 15-pattern operation-count simulator, a growth comparison chart, and 20 Bengali practice questions. The independent course stores progress in this browser. Content is in `dist/assets/complexity-data.js`; UI and styles are in `dist/assets/complexity-bn.js` and `dist/assets/complexity-bn.css`. The two original Noto Sans Bengali font files are bundled under SIL OFL 1.1 with their distribution license in `dist/assets/fonts/NOTO-LICENSE.txt`.
+Open **Complexity (বাংলা)** to study 23 lessons with original, beginner-friendly real-world Bengali stories, 102 visual animation frames (step, replay and autoplay), worked examples with exact counts, 23 directly related Python/Java code pairs, correctness proofs, a 15-pattern operation-count simulator, a growth comparison chart, and 20 Bengali practice questions. The independent course stores progress in this browser. Formal content is in `dist/assets/complexity-data.js`; animated stories and matching code are in `dist/assets/complexity-stories.js`, with the player in `dist/assets/complexity-story-ui.js`. UI and styles are in `dist/assets/complexity-bn.js` and `dist/assets/complexity-bn.css`. The two original Noto Sans Bengali font files are bundled under SIL OFL 1.1 with their distribution license in `dist/assets/fonts/NOTO-LICENSE.txt`.
 
 ## Attribution
 
