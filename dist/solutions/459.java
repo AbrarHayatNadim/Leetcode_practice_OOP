@@ -1,0 +1,8 @@
+// MIT-licensed solution: Peng-Yu Chen (walkccc); see WALKCCC-LICENSE.txt.
+import java.util.*;
+class Solution {
+  public boolean repeatedSubstringPattern(String s) {
+    final String ss = s + s;
+    return ss.substring(1, ss.length() - 1).contains(s);
+  }
+}

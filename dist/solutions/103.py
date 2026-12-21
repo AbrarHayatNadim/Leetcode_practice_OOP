@@ -1,0 +1,34 @@
+# MIT-licensed solution: Peng-Yu Chen (walkccc); see WALKCCC-LICENSE.txt.
+from __future__ import annotations
+import collections
+
+class Solution:
+  def zigzagLevelOrder(self, root: TreeNode | None) -> list[list[int]]:
+    if not root:
+      return []
+
+    ans = []
+    dq = collections.deque([root])
+    isLeftToRight = True
+
+    while dq:
+      currLevel = []
+      for _ in range(len(dq)):
+        if isLeftToRight:
+          node = dq.popleft()
+          currLevel.append(node.val)
+          if node.left:
+            dq.append(node.left)
+          if node.right:
+            dq.append(node.right)
+        else:
+          node = dq.pop()
+          currLevel.append(node.val)
+          if node.right:
+            dq.appendleft(node.right)
+          if node.left:
+            dq.appendleft(node.left)
+      ans.append(currLevel)
+      isLeftToRight = not isLeftToRight
+
+    return ans

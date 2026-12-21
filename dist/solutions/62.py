@@ -1,0 +1,13 @@
+# MIT-licensed solution: Peng-Yu Chen (walkccc); see WALKCCC-LICENSE.txt.
+from __future__ import annotations
+
+
+class Solution:
+  def uniquePaths(self, m: int, n: int) -> int:
+    dp = [1] * n
+
+    for _ in range(1, m):
+      for j in range(1, n):
+        dp[j] += dp[j - 1]
+
+    return dp[n - 1]

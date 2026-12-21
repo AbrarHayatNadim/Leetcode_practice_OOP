@@ -1,0 +1,24 @@
+// MIT-licensed solution: Peng-Yu Chen (walkccc); see WALKCCC-LICENSE.txt.
+import java.util.*;
+class Solution {
+  public int[][] kClosest(int[][] points, int k) {
+    int[][] ans = new int[k][2];
+    Queue<int[]> maxHeap = new PriorityQueue<>(Comparator.comparingInt(a -> - squareDist(a)));
+
+    for (int[] point : points) {
+      maxHeap.offer(point);
+      if (maxHeap.size() > k)
+        maxHeap.poll();
+    }
+
+    int i = k;
+    while (!maxHeap.isEmpty())
+      ans[--i] = maxHeap.poll();
+
+    return ans;
+  }
+
+  private int squareDist(int[] p) {
+    return p[0] * p[0] + p[1] * p[1];
+  }
+}

@@ -1,0 +1,14 @@
+// MIT-licensed solution: Peng-Yu Chen (walkccc); see WALKCCC-LICENSE.txt.
+import java.util.*;
+class Solution {
+  // You need treat n as an unsigned value
+  public int reverseBits(int n) {
+    int ans = 0;
+
+    for (int i = 0; i < 32; ++i)
+      if ((n >> i & 1) == 1)
+        ans |= 1 << 31 - i;
+
+    return ans;
+  }
+}
