@@ -10,7 +10,7 @@ A public 300-problem Python and Java study workspace for CS / ML PhD interviews.
 - 300 Python and 300 Java solutions.
 - 300 captioned MP4 walkthroughs, interactive chapter playback and state tracing in the website.
 - 300 per-problem PDF slide packs.
-- 600 problem flashcards plus CS/ML fundamentals; quizzes, concept tutorials and browser-local study progress.
+- 200 independent concept flashcards and multiple-choice questions in 20 decks; topic and priority filters, recall progress, quiz feedback and missed-question retry. Problem-level interview Q&A remains in the 300 lessons.
 - Personal priority tiers are study recommendations, not an assertion that every interview will cover these problems.
 
 ## Attribution
@@ -23,7 +23,7 @@ The first 34 lessons use original code. Most additional code implementations are
 2. Run `python -m http.server 8000 --directory dist` and open http://localhost:8000.
 3. In the problem library, open a lesson, select Python or Java, view the video, or download its PDF slides.
 
-The 300 lessons themselves are contained in the JSON catalog; code downloads are under `dist/solutions/`. The site doesn't need a backend. Progress stays in the browser.
+The 200 concept cards and quiz questions are in `dist/assets/concepts.json`, with editable source in `concepts.tsv`. The 300 lessons themselves are contained in the JSON catalog; code downloads are under `dist/solutions/`. The site doesn't need a backend. Progress stays in the browser.
 
 ## Regenerate media
 

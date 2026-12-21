@@ -5,3 +5,27 @@ main{margin-left:252px;min-width:0;width:calc(100% - 252px)}.topbar{height:70px;
 @media(max-width:900px){.sidebar{transform:translateX(-100%);transition:transform .2s;width:245px}.sidebar.open{transform:translateX(0)}main{margin:0;width:100%}.mobilemenu{display:block;border:0;background:transparent;color:var(--text);font-size:24px}.topbar{padding:0 18px}.page{padding:22px}.lesson-grid{grid-template-columns:1fr}.hero{grid-template-columns:1.5fr 1fr}.statgrid{grid-template-columns:repeat(2,1fr)}.two-col{grid-template-columns:1fr}.topics{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:600px){.page{padding:17px}.heading{display:block}.heading h1{font-size:27px}.heading .primary{margin-top:14px}.topbar{height:60px}.crumb span,.topbar .plain span,.topbar kbd{display:none}.hero{grid-template-columns:1fr;padding:23px}.hero h2{font-size:26px}.hero-visual{min-height:88px}.statgrid{gap:9px}.stat strong{font-size:25px}.topics{grid-template-columns:repeat(2,1fr)}.table-header,.problem-row{grid-template-columns:35px minmax(130px,1fr) 70px;gap:7px;padding:12px 10px}.table-header>:nth-child(4),.problem-row>:nth-child(4),.table-header>:nth-child(5),.problem-row>:nth-child(5){display:none}.problem-row .tagrow{display:none}.pill{font-size:11px}.tutorial-grid{grid-template-columns:1fr}.filters input{min-width:100%}.filters select{flex:1}.flash-main{padding:20px;min-height:270px}.flash-main strong{font-size:21px}.flash-controls{flex-wrap:wrap}.lesson-head h1{font-size:25px}.hero-array span{width:48px;height:48px}.complexity{grid-template-columns:1fr}.topbar .theme{display:none}}
 .pagination{display:flex;justify-content:center;align-items:center;gap:15px;padding:18px 0;color:var(--muted);font-size:14px}.chapters{display:grid;gap:7px;margin:12px 0 18px}.chapter{display:flex;align-items:flex-start;gap:10px;border:1px solid var(--line);border-radius:8px;padding:10px;text-align:left;background:var(--panel);font-size:14px}.chapter strong{white-space:nowrap;color:var(--primary)}.chapter.active{border-color:var(--primary);background:var(--soft)}.chapter span{flex:1}.video-tools{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:10px 0 16px}.video-tools label{font-size:13px;color:var(--muted)}.video-tools select{background:var(--panel);border:1px solid var(--line);border-radius:7px;color:var(--text);padding:6px}.option{line-height:1.5}.complexity strong{overflow-wrap:anywhere}
+
+/* Concept study decks */
+.concept-summary{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin:0 auto 20px;max-width:760px;color:var(--muted);font-size:14px}
+.concept-summary strong{color:var(--text)}
+.concept-filters{display:flex;flex-wrap:wrap;margin-bottom:18px;gap:10px}
+.concept-filters select{flex:1 1 170px;min-width:0}
+.concept-filters button{flex:0 0 auto}
+.concept-card-meta{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:9px;margin-bottom:13px}
+.concept-card-meta>div{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+.concept-card{gap:16px;min-height:320px;align-content:center}
+.concept-explanation{font-size:16px;line-height:1.6;color:var(--muted);max-width:620px;margin:0}
+.concept-actions{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px;margin:18px 0}
+.concept-decks{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.concept-deck{display:flex;flex-direction:column;text-align:left;gap:10px;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:16px;min-height:110px}
+.concept-deck:hover,.concept-deck.selected{border-color:var(--primary)}
+.concept-deck small{color:var(--muted)}
+.concept-deck .track{width:100%;margin-top:auto}
+.quiz-settings{display:grid;grid-template-columns:1fr;gap:14px;margin:20px 0}
+.quiz-settings label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600}
+.quiz-settings select{width:100%;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--text)}
+.concept-missed{margin-top:24px}
+.concept-missed details{padding:12px 0;border-bottom:1px solid var(--line)}
+.concept-missed summary{cursor:pointer;font-weight:600;line-height:1.5}
+.concept-missed p{line-height:1.5}

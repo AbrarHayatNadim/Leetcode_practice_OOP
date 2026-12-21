@@ -1,0 +1,2602 @@
+[
+  {
+    "id": "concept-001",
+    "topic": "Complexity & correctness",
+    "priority": "P1",
+    "q": "What does Big-O notation describe?",
+    "a": "An asymptotic upper bound on growth",
+    "distractors": [
+      "An exact running time in seconds",
+      "A lower bound only",
+      "The probability an algorithm terminates"
+    ],
+    "explain": "Big-O describes scaling after ignoring constant factors and lower-order terms; it is not a wall-clock benchmark."
+  },
+  {
+    "id": "concept-002",
+    "topic": "Complexity & correctness",
+    "priority": "P1",
+    "q": "What does Θ(n) establish about runtime?",
+    "a": "Both an asymptotic upper and lower linear bound",
+    "distractors": [
+      "Only a linear upper bound",
+      "Only a linear lower bound",
+      "Exactly n operations"
+    ],
+    "explain": "A tight asymptotic bound characterizes the growth rate from both directions."
+  },
+  {
+    "id": "concept-003",
+    "topic": "Complexity & correctness",
+    "priority": "P1",
+    "q": "A loop doubles its counter each iteration until it reaches n. What is its time complexity?",
+    "a": "O(log n)",
+    "distractors": [
+      "O(n)",
+      "O(n log n)",
+      "O(1)"
+    ],
+    "explain": "After k iterations the counter has grown by a factor of 2^k."
+  },
+  {
+    "id": "concept-004",
+    "topic": "Complexity & correctness",
+    "priority": "P1",
+    "q": "What is the typical time complexity of two independent nested loops, each running n times?",
+    "a": "O(n²)",
+    "distractors": [
+      "O(2n)",
+      "O(log n)",
+      "O(n log n)"
+    ],
+    "explain": "The inner loop executes n times for each of n outer iterations."
+  },
+  {
+    "id": "concept-005",
+    "topic": "Complexity & correctness",
+    "priority": "P1",
+    "q": "What belongs in auxiliary space complexity?",
+    "a": "Extra memory used by the algorithm, including its call stack",
+    "distractors": [
+      "Only output size",
+      "All disk storage on the machine",
+      "Only the original input array"
+    ],
+    "explain": "State whether the output is excluded and account for recursion depth, buffers and temporary structures."
+  },
+  {
+    "id": "concept-006",
+    "topic": "Complexity & correctness",
+    "priority": "P1",
+    "q": "What is a loop invariant?",
+    "a": "A property true before and after each loop iteration",
+    "distractors": [
+      "A variable that never changes",
+      "The maximum number of iterations",
+      "The final output only"
+    ],
+    "explain": "Prove initialization, preservation and termination to establish correctness."
+  },
+  {
+    "id": "concept-007",
+    "topic": "Complexity & correctness",
+    "priority": "P2",
+    "q": "What does amortized O(1) mean for an operation?",
+    "a": "Average cost per operation over a worst-case sequence is bounded",
+    "distractors": [
+      "Every operation must have constant cost",
+      "Only randomly generated inputs have constant cost",
+      "The operation takes exactly one instruction"
+    ],
+    "explain": "Dynamic array resizing is occasionally costly, yet a sequence of appends has linear total cost under geometric growth."
+  },
+  {
+    "id": "concept-008",
+    "topic": "Complexity & correctness",
+    "priority": "P2",
+    "q": "If T(n)=2T(n/2)+O(n), what is its asymptotic bound?",
+    "a": "O(n log n)",
+    "distractors": [
+      "O(n²)",
+      "O(log n)",
+      "O(2^n)"
+    ],
+    "explain": "There are logarithmically many recursion levels and linear work per level."
+  },
+  {
+    "id": "concept-009",
+    "topic": "Complexity & correctness",
+    "priority": "P2",
+    "q": "Why can identical Big-O bounds have different practical runtimes?",
+    "a": "Constant factors, memory locality and input characteristics differ",
+    "distractors": [
+      "Big-O already measures actual seconds",
+      "Asymptotic analysis forbids hardware differences",
+      "Algorithms with the same bound use identical memory"
+    ],
+    "explain": "Measure actual performance separately from asymptotic scaling."
+  },
+  {
+    "id": "concept-010",
+    "topic": "Complexity & correctness",
+    "priority": "P3",
+    "q": "What is a counterexample used for in algorithm analysis?",
+    "a": "Disproving a universal claim with one valid input",
+    "distractors": [
+      "Proving all valid inputs work",
+      "Measuring average runtime",
+      "Replacing a termination proof"
+    ],
+    "explain": "An example that violates a proposed invariant or greedy claim invalidates the universal statement."
+  },
+  {
+    "id": "concept-011",
+    "topic": "Arrays & strings",
+    "priority": "P1",
+    "q": "What is the key property of an array index lookup?",
+    "a": "Access is O(1) with direct indexing",
+    "distractors": [
+      "Lookup always requires a complete scan",
+      "Access is O(log n) because data is sorted",
+      "Indexing requires hashing"
+    ],
+    "explain": "The address or element reference can be found using the index and fixed-size slots."
+  },
+  {
+    "id": "concept-012",
+    "topic": "Arrays & strings",
+    "priority": "P1",
+    "q": "Why is inserting at the front of a contiguous dynamic array usually O(n)?",
+    "a": "Existing elements must be shifted",
+    "distractors": [
+      "The array must be sorted first",
+      "Each element must be recursively compared",
+      "The index is too large"
+    ],
+    "explain": "Moving elements to make room dominates the time cost."
+  },
+  {
+    "id": "concept-013",
+    "topic": "Arrays & strings",
+    "priority": "P1",
+    "q": "How does a prefix-sum array help answer range-sum queries?",
+    "a": "Subtract two precomputed cumulative sums",
+    "distractors": [
+      "Sort every requested range",
+      "Store only the largest value",
+      "Use a stack to pop the range"
+    ],
+    "explain": "With prefix[0]=0, a half-open range [l,r) sums to prefix[r]-prefix[l]."
+  },
+  {
+    "id": "concept-014",
+    "topic": "Arrays & strings",
+    "priority": "P1",
+    "q": "What condition makes a sliding window efficient?",
+    "a": "Its maintained state supports efficient incremental updates",
+    "distractors": [
+      "The data must always contain positive integers",
+      "Both boundaries must move backward",
+      "Every candidate must be recomputed from scratch"
+    ],
+    "explain": "When each boundary advances at most n times and updates are cheap, the total scan is linear."
+  },
+  {
+    "id": "concept-015",
+    "topic": "Arrays & strings",
+    "priority": "P1",
+    "q": "What is the difference between a substring and a subsequence?",
+    "a": "A substring is contiguous; a subsequence preserves order but may skip elements",
+    "distractors": [
+      "Both must be contiguous",
+      "A subsequence must reorder characters",
+      "A substring may skip any elements"
+    ],
+    "explain": "This distinction changes the applicable algorithms and state definitions."
+  },
+  {
+    "id": "concept-016",
+    "topic": "Arrays & strings",
+    "priority": "P1",
+    "q": "When is a two-pointer strategy on sorted values useful?",
+    "a": "When pointer movements can safely eliminate candidates",
+    "distractors": [
+      "Whenever input order is irrelevant and no ordering is available",
+      "Only when the input has exactly two items",
+      "Only with recursive code"
+    ],
+    "explain": "Use ordering or another invariant to justify why discarded candidates cannot be solutions."
+  },
+  {
+    "id": "concept-017",
+    "topic": "Arrays & strings",
+    "priority": "P2",
+    "q": "What is the benefit of a difference array for many interval increments?",
+    "a": "Each interval update can be encoded at its boundaries",
+    "distractors": [
+      "It automatically sorts the intervals",
+      "It answers arbitrary minimum queries in O(1)",
+      "It stores each interval as a full copied array"
+    ],
+    "explain": "A final prefix scan reconstructs all values after inexpensive range updates."
+  },
+  {
+    "id": "concept-018",
+    "topic": "Arrays & strings",
+    "priority": "P2",
+    "q": "Why can repeated immutable-string concatenation inside a loop become quadratic?",
+    "a": "Each concatenation may copy the accumulated string",
+    "distractors": [
+      "Strings must be compared lexicographically each time",
+      "The loop allocates a hash table",
+      "Immutable strings occupy constant space"
+    ],
+    "explain": "For building large strings, use a builder or collect fragments and join them."
+  },
+  {
+    "id": "concept-019",
+    "topic": "Arrays & strings",
+    "priority": "P2",
+    "q": "What does a stable partition preserve?",
+    "a": "The relative order of elements within each group",
+    "distractors": [
+      "Original indices of all elements",
+      "The numeric ordering of all elements",
+      "The original array length only"
+    ],
+    "explain": "Stability matters when an earlier ordering carries meaning."
+  },
+  {
+    "id": "concept-020",
+    "topic": "Arrays & strings",
+    "priority": "P3",
+    "q": "What is a rolling hash useful for?",
+    "a": "Updating a substring hash as a window moves",
+    "distractors": [
+      "Proving two strings must be identical with no checks",
+      "Compressing arbitrary text losslessly",
+      "Sorting characters in constant time"
+    ],
+    "explain": "Rolling hashes update efficiently but collisions require verification or probabilistic qualification."
+  },
+  {
+    "id": "concept-021",
+    "topic": "Hash tables & sets",
+    "priority": "P1",
+    "q": "Why are hash maps often used for frequency counting?",
+    "a": "Expected constant-time key lookup and update",
+    "distractors": [
+      "They maintain sorted keys automatically",
+      "They guarantee constant worst-case insertion",
+      "They use no additional memory"
+    ],
+    "explain": "A single pass can count distinct keys in expected linear time at the cost of storage."
+  },
+  {
+    "id": "concept-022",
+    "topic": "Hash tables & sets",
+    "priority": "P1",
+    "q": "What is a hash collision?",
+    "a": "Different keys produce the same hash or bucket index",
+    "distractors": [
+      "Two keys are equal by definition",
+      "The table has no free memory anywhere",
+      "An array index is negative"
+    ],
+    "explain": "Collision handling must still distinguish unequal keys for correctness."
+  },
+  {
+    "id": "concept-023",
+    "topic": "Hash tables & sets",
+    "priority": "P1",
+    "q": "What is the difference between a set and a map?",
+    "a": "A set tracks membership; a map associates keys with values",
+    "distractors": [
+      "A set stores key-value pairs; a map only membership",
+      "Both always preserve numerical order",
+      "A map cannot contain distinct keys"
+    ],
+    "explain": "Choose based on whether each key needs associated information."
+  },
+  {
+    "id": "concept-024",
+    "topic": "Hash tables & sets",
+    "priority": "P1",
+    "q": "Why must dictionary keys have stable hashes?",
+    "a": "Changing a key's hash can make stored entries unreachable",
+    "distractors": [
+      "Mutable keys are always faster",
+      "The hash must equal the key's physical address",
+      "Every key must be a string"
+    ],
+    "explain": "Hash lookup assumes equality and hashing remain consistent while a key is stored."
+  },
+  {
+    "id": "concept-025",
+    "topic": "Hash tables & sets",
+    "priority": "P2",
+    "q": "What is a hash-table load factor?",
+    "a": "Number of stored entries divided by bucket capacity",
+    "distractors": [
+      "The size of the largest key in bytes",
+      "Maximum number of collisions ever",
+      "The time taken to sort keys"
+    ],
+    "explain": "High load factors can increase collision costs, motivating a resize."
+  },
+  {
+    "id": "concept-026",
+    "topic": "Hash tables & sets",
+    "priority": "P2",
+    "q": "How does separate chaining handle collisions?",
+    "a": "Each bucket contains a collection of entries",
+    "distractors": [
+      "It discards all colliding keys",
+      "It sorts every key in the table",
+      "It changes equality semantics"
+    ],
+    "explain": "Chaining stores multiple colliding keys in the same bucket and compares actual keys during lookup."
+  },
+  {
+    "id": "concept-027",
+    "topic": "Hash tables & sets",
+    "priority": "P2",
+    "q": "What happens when equal keys have different hash values?",
+    "a": "The hash-table lookup contract may be violated",
+    "distractors": [
+      "The table becomes more memory efficient",
+      "A collision is eliminated safely",
+      "The keys automatically become unequal"
+    ],
+    "explain": "Equality must imply equal hashes, though equal hashes do not imply equality."
+  },
+  {
+    "id": "concept-028",
+    "topic": "Hash tables & sets",
+    "priority": "P2",
+    "q": "How do hashing and sorting compare for membership checks?",
+    "a": "Hashing is expected O(1); binary search over sorted data is O(log n)",
+    "distractors": [
+      "Both always take O(1) deterministic time",
+      "Sorting avoids all preprocessing",
+      "Hashing automatically produces ordered output"
+    ],
+    "explain": "Hashing sacrifices order and may need more space; sorted data provides ordered traversal and predictable search."
+  },
+  {
+    "id": "concept-029",
+    "topic": "Hash tables & sets",
+    "priority": "P2",
+    "q": "What does rehashing typically do when capacity changes?",
+    "a": "Redistributes entries into new buckets",
+    "distractors": [
+      "Deletes all duplicate values",
+      "Converts keys into integers permanently",
+      "Sorts values by insertion date"
+    ],
+    "explain": "Bucket indices depend on capacity, so entries need placement in the resized table."
+  },
+  {
+    "id": "concept-030",
+    "topic": "Hash tables & sets",
+    "priority": "P3",
+    "q": "When can a hash-table operation degrade to O(n)?",
+    "a": "When many keys collide and no stronger bucket guarantee applies",
+    "distractors": [
+      "Whenever the map holds only one key",
+      "When every key has a unique bucket",
+      "Only when keys are sorted"
+    ],
+    "explain": "Expected performance relies on hash distribution and collision strategy."
+  },
+  {
+    "id": "concept-031",
+    "topic": "Stacks, queues & linked lists",
+    "priority": "P1",
+    "q": "What is the ordering discipline of a stack?",
+    "a": "Last in, first out",
+    "distractors": [
+      "First in, first out",
+      "Smallest item first",
+      "Random access first"
+    ],
+    "explain": "The most recently pushed element is popped first; call stacks use this principle."
+  },
+  {
+    "id": "concept-032",
+    "topic": "Stacks, queues & linked lists",
+    "priority": "P1",
+    "q": "What is the ordering discipline of a queue?",
+    "a": "First in, first out",
+    "distractors": [
+      "Last in, first out",
+      "Highest value first",
+      "Most recently accessed first"
+    ],
+    "explain": "FIFO is useful for processing requests or exploring graph layers."
+  },
+  {
+    "id": "concept-033",
+    "topic": "Stacks, queues & linked lists",
+    "priority": "P1",
+    "q": "What does a deque support?",
+    "a": "Insertion and removal at both ends",
+    "distractors": [
+      "Only insertion at the back",
+      "Constant-time arbitrary middle deletion",
+      "Automatic priority ordering"
+    ],
+    "explain": "A deque can implement either a stack or queue efficiently."
+  },
+  {
+    "id": "concept-034",
+    "topic": "Stacks, queues & linked lists",
+    "priority": "P1",
+    "q": "Why is random indexing into a singly linked list O(n)?",
+    "a": "Nodes must be visited by following links",
+    "distractors": [
+      "Every node is sorted",
+      "Nodes have fixed contiguous addresses",
+      "The list is always circular"
+    ],
+    "explain": "Starting from the head, reaching position k requires traversing k links."
+  },
+  {
+    "id": "concept-035",
+    "topic": "Stacks, queues & linked lists",
+    "priority": "P1",
+    "q": "When can linked-list insertion be O(1)?",
+    "a": "When the required predecessor or insertion position is already known",
+    "distractors": [
+      "When arbitrary positions require traversal",
+      "When every node must be copied",
+      "Only when the list is empty"
+    ],
+    "explain": "Reassigning a fixed number of references is constant-time; finding the position may not be."
+  },
+  {
+    "id": "concept-036",
+    "topic": "Stacks, queues & linked lists",
+    "priority": "P1",
+    "q": "Why save a successor reference before changing a node's next pointer?",
+    "a": "To keep access to the remainder of the list",
+    "distractors": [
+      "To make pointed-to data immutable",
+      "To avoid any memory allocation in all cases",
+      "To sort the remaining nodes"
+    ],
+    "explain": "Overwriting a link prematurely can lose the only reference to the remaining chain."
+  },
+  {
+    "id": "concept-037",
+    "topic": "Stacks, queues & linked lists",
+    "priority": "P2",
+    "q": "What does a monotonically increasing stack maintain?",
+    "a": "Elements or keys in nondecreasing order from bottom to top",
+    "distractors": [
+      "Items sorted by original insertion time only",
+      "Only a single maximum value",
+      "A FIFO ordering"
+    ],
+    "explain": "Pop incompatible elements when a new value arrives to maintain the invariant."
+  },
+  {
+    "id": "concept-038",
+    "topic": "Stacks, queues & linked lists",
+    "priority": "P2",
+    "q": "Why can a monotonic-stack scan be O(n) despite nested loops?",
+    "a": "Each item is pushed and popped at most once",
+    "distractors": [
+      "The inner loop always runs exactly once",
+      "The stack is always empty",
+      "Stack operations are recursive"
+    ],
+    "explain": "The total number of stack operations, not the number of nested syntactic loops, controls the bound."
+  },
+  {
+    "id": "concept-039",
+    "topic": "Stacks, queues & linked lists",
+    "priority": "P2",
+    "q": "What does a doubly linked node add?",
+    "a": "A predecessor reference as well as a successor reference",
+    "distractors": [
+      "A hash table inside each value",
+      "A fixed array index",
+      "A second copy of the entire list"
+    ],
+    "explain": "Bidirectional links enable unlinking a known node without searching for its predecessor."
+  },
+  {
+    "id": "concept-040",
+    "topic": "Stacks, queues & linked lists",
+    "priority": "P2",
+    "q": "What is the invariant of a circular buffer queue?",
+    "a": "Head and tail wrap around a fixed storage range",
+    "distractors": [
+      "Head and tail must always be equal",
+      "All elements remain sorted",
+      "Every dequeue reallocates the array"
+    ],
+    "explain": "Modulo indexing reuses released slots; distinguish empty from full with size or a reserved slot."
+  },
+  {
+    "id": "concept-041",
+    "topic": "Search & sorting",
+    "priority": "P1",
+    "q": "What makes binary search possible?",
+    "a": "Sorted order or a monotonic predicate",
+    "distractors": [
+      "A hash collision-free data set",
+      "A graph with cycles",
+      "An unsorted list with arbitrary predicates"
+    ],
+    "explain": "Each comparison must safely eliminate a contiguous portion of candidate space."
+  },
+  {
+    "id": "concept-042",
+    "topic": "Search & sorting",
+    "priority": "P1",
+    "q": "Why does binary search take logarithmic time?",
+    "a": "It roughly halves the remaining candidates each step",
+    "distractors": [
+      "It examines every candidate exactly twice",
+      "It uses a recursive stack of size n",
+      "It sorts the input first"
+    ],
+    "explain": "After k halvings, the interval has size approximately n divided by 2^k."
+  },
+  {
+    "id": "concept-043",
+    "topic": "Search & sorting",
+    "priority": "P1",
+    "q": "What makes a sorting algorithm stable?",
+    "a": "Equal keys keep their original relative order",
+    "distractors": [
+      "The runtime is always O(n)",
+      "It never allocates memory",
+      "It rejects duplicate values"
+    ],
+    "explain": "Stability is useful for sorting by multiple keys in successive passes."
+  },
+  {
+    "id": "concept-044",
+    "topic": "Search & sorting",
+    "priority": "P1",
+    "q": "What is the usual worst-case time complexity of merge sort?",
+    "a": "O(n log n)",
+    "distractors": [
+      "O(n²)",
+      "O(n)",
+      "O(log n)"
+    ],
+    "explain": "It recursively sorts halves and merges them in linear time per level."
+  },
+  {
+    "id": "concept-045",
+    "topic": "Search & sorting",
+    "priority": "P1",
+    "q": "What is the usual worst-case time complexity of quicksort with unlucky pivots?",
+    "a": "O(n²)",
+    "distractors": [
+      "O(n)",
+      "O(log n)",
+      "O(n log n) always"
+    ],
+    "explain": "Repeatedly splitting into one tiny partition and one large partition creates quadratic work."
+  },
+  {
+    "id": "concept-046",
+    "topic": "Search & sorting",
+    "priority": "P2",
+    "q": "What is the purpose of a lower-bound search?",
+    "a": "Find the first position whose value is at least the target",
+    "distractors": [
+      "Find the last element strictly smaller than the target only",
+      "Find the arithmetic mean",
+      "Return a random equal element"
+    ],
+    "explain": "A lower bound is also the insertion position that preserves sorted order before equal values."
+  },
+  {
+    "id": "concept-047",
+    "topic": "Search & sorting",
+    "priority": "P2",
+    "q": "Why can comparison sorting require Ω(n log n) comparisons in the worst case?",
+    "a": "A decision tree must distinguish n! possible orderings",
+    "distractors": [
+      "Every sorting algorithm uses recursion",
+      "Every pair must be explicitly compared",
+      "Sorted arrays must be hashed first"
+    ],
+    "explain": "A binary comparison tree needs enough leaves to encode every permutation of distinct keys."
+  },
+  {
+    "id": "concept-048",
+    "topic": "Search & sorting",
+    "priority": "P2",
+    "q": "When is counting sort practical?",
+    "a": "Keys are integers in a reasonably small known range",
+    "distractors": [
+      "The only available operation is arbitrary comparison",
+      "Keys are uniformly large strings",
+      "The range is unbounded and unknown"
+    ],
+    "explain": "It uses O(n+k) time and storage proportional to the key range k."
+  },
+  {
+    "id": "concept-049",
+    "topic": "Search & sorting",
+    "priority": "P2",
+    "q": "Why randomize quicksort pivots?",
+    "a": "Reduce dependence on adversarial input order",
+    "distractors": [
+      "Guarantee stable sorting",
+      "Remove all comparisons",
+      "Guarantee O(n) worst-case time"
+    ],
+    "explain": "Randomization yields good expected partition balance, but quadratic worst cases remain possible."
+  },
+  {
+    "id": "concept-050",
+    "topic": "Search & sorting",
+    "priority": "P3",
+    "q": "What is an external merge sort designed for?",
+    "a": "Data too large to fit in available memory",
+    "distractors": [
+      "Arrays with only one element",
+      "Hash maps with stable keys",
+      "Sorting integers without reading them"
+    ],
+    "explain": "Sort memory-sized runs, then merge sequentially to reduce expensive disk I/O."
+  },
+  {
+    "id": "concept-051",
+    "topic": "Heaps & priority queues",
+    "priority": "P1",
+    "q": "What does a min-heap guarantee?",
+    "a": "The minimum key is at the root",
+    "distractors": [
+      "All array elements are globally sorted",
+      "The largest item is at the root",
+      "Every parent equals its children"
+    ],
+    "explain": "The parent key is no greater than its children; only the root is globally minimal."
+  },
+  {
+    "id": "concept-052",
+    "topic": "Heaps & priority queues",
+    "priority": "P1",
+    "q": "What is the usual time to insert into a binary heap?",
+    "a": "O(log n)",
+    "distractors": [
+      "O(n²)",
+      "O(n log n)",
+      "O(1) worst-case"
+    ],
+    "explain": "An inserted entry can bubble along a root-to-leaf path of logarithmic depth."
+  },
+  {
+    "id": "concept-053",
+    "topic": "Heaps & priority queues",
+    "priority": "P1",
+    "q": "How quickly can the top of a nonempty binary heap be read?",
+    "a": "O(1)",
+    "distractors": [
+      "O(log n)",
+      "O(n)",
+      "O(n log n)"
+    ],
+    "explain": "The root is directly accessible; extracting it requires restoration of the heap property."
+  },
+  {
+    "id": "concept-054",
+    "topic": "Heaps & priority queues",
+    "priority": "P1",
+    "q": "What is the difference between a FIFO queue and a priority queue?",
+    "a": "A priority queue removes according to priority, not arrival alone",
+    "distractors": [
+      "Both always remove oldest entries",
+      "A priority queue permits only integers",
+      "FIFO guarantees sorted output"
+    ],
+    "explain": "Priority can be determined by a comparator, key or score."
+  },
+  {
+    "id": "concept-055",
+    "topic": "Heaps & priority queues",
+    "priority": "P2",
+    "q": "What is the time complexity of building a binary heap bottom-up from n items?",
+    "a": "O(n)",
+    "distractors": [
+      "O(n log n) necessarily",
+      "O(n²)",
+      "O(log n)"
+    ],
+    "explain": "Most nodes are near leaves and require little sift-down work; summing by height gives linear work."
+  },
+  {
+    "id": "concept-056",
+    "topic": "Heaps & priority queues",
+    "priority": "P2",
+    "q": "How can a bounded heap track the k largest values in a stream?",
+    "a": "Maintain a min-heap of at most k retained values",
+    "distractors": [
+      "Maintain a max-heap containing every discarded value",
+      "Sort the entire stream after each item",
+      "Store only the most recent k entries"
+    ],
+    "explain": "Replace the retained minimum when a new value is larger; each update costs O(log k)."
+  },
+  {
+    "id": "concept-057",
+    "topic": "Heaps & priority queues",
+    "priority": "P2",
+    "q": "Why is finding an arbitrary element in a basic heap generally linear?",
+    "a": "Heap order only constrains parent-child relationships",
+    "distractors": [
+      "Heap arrays have no root",
+      "Elements cannot be compared",
+      "Heap extraction is constant-time"
+    ],
+    "explain": "Only the extreme is located directly, so arbitrary lookup may need scanning."
+  },
+  {
+    "id": "concept-058",
+    "topic": "Heaps & priority queues",
+    "priority": "P2",
+    "q": "What is lazy deletion in a priority queue?",
+    "a": "Leave stale entries until they reach the top and then discard them",
+    "distractors": [
+      "Delete every entry immediately after inserting it",
+      "Ignore stale entries even when returning them",
+      "Use a stack instead of a queue"
+    ],
+    "explain": "An external validity check can avoid expensive arbitrary heap deletion."
+  },
+  {
+    "id": "concept-059",
+    "topic": "Heaps & priority queues",
+    "priority": "P2",
+    "q": "What is the benefit of pairing a heap with a key-to-position map?",
+    "a": "Efficient updates of known keys",
+    "distractors": [
+      "Automatic stable sorting of all elements",
+      "Constant memory regardless of size",
+      "Removing the need for ordering"
+    ],
+    "explain": "A position map allows locating entries before sifting after priority changes."
+  },
+  {
+    "id": "concept-060",
+    "topic": "Heaps & priority queues",
+    "priority": "P3",
+    "q": "How can two heaps maintain a running median?",
+    "a": "Keep lower half in a max-heap and upper half in a min-heap",
+    "distractors": [
+      "Put every value in two identical min-heaps",
+      "Store only the minimum and maximum",
+      "Append values without maintaining any order"
+    ],
+    "explain": "Balance sizes and maintain cross-heap ordering, then compute the median from the roots."
+  },
+  {
+    "id": "concept-061",
+    "topic": "Recursion & backtracking",
+    "priority": "P1",
+    "q": "What are essential parts of a terminating recursive algorithm?",
+    "a": "A base case and progress toward it",
+    "distractors": [
+      "A global variable and a nested loop",
+      "A sorting step and a hash function",
+      "A base case that never executes"
+    ],
+    "explain": "Every recursive path must eventually reach a stopping condition."
+  },
+  {
+    "id": "concept-062",
+    "topic": "Recursion & backtracking",
+    "priority": "P1",
+    "q": "Why does recursion use auxiliary memory?",
+    "a": "Active calls store frames and local state",
+    "distractors": [
+      "Every recursive call copies the entire input necessarily",
+      "Recursion automatically writes data to disk",
+      "Recursion has no overhead"
+    ],
+    "explain": "Space depends on maximum simultaneously active calls, not the total number of calls."
+  },
+  {
+    "id": "concept-063",
+    "topic": "Recursion & backtracking",
+    "priority": "P1",
+    "q": "What is backtracking?",
+    "a": "Build candidates incrementally and undo decisions when exploring alternatives",
+    "distractors": [
+      "Sort candidates without exploring any",
+      "Cache every output by default",
+      "Make the first greedy choice permanently"
+    ],
+    "explain": "Backtracking explores a search tree while restoring state between branches."
+  },
+  {
+    "id": "concept-064",
+    "topic": "Recursion & backtracking",
+    "priority": "P1",
+    "q": "Why must a mutable completed path sometimes be copied before storing it?",
+    "a": "Later changes would otherwise alter the stored reference",
+    "distractors": [
+      "Lists cannot contain other lists",
+      "Copies are always faster",
+      "Recursion automatically deletes all references"
+    ],
+    "explain": "A result needs its own stable snapshot of the candidate."
+  },
+  {
+    "id": "concept-065",
+    "topic": "Recursion & backtracking",
+    "priority": "P1",
+    "q": "What is pruning in a search tree?",
+    "a": "Discarding branches proved unable to yield a valid or better solution",
+    "distractors": [
+      "Deleting arbitrary branches randomly",
+      "Exploring every branch twice",
+      "Always stopping at the root"
+    ],
+    "explain": "Pruning must be justified so it does not remove feasible or optimal candidates."
+  },
+  {
+    "id": "concept-066",
+    "topic": "Recursion & backtracking",
+    "priority": "P2",
+    "q": "What distinguishes permutations from combinations?",
+    "a": "Permutations distinguish order; combinations do not",
+    "distractors": [
+      "Combinations always have fewer than two elements",
+      "Permutations never repeat any input value",
+      "They are identical for all inputs"
+    ],
+    "explain": "For distinct elements, the same selected subset can have many permutations."
+  },
+  {
+    "id": "concept-067",
+    "topic": "Recursion & backtracking",
+    "priority": "P2",
+    "q": "Why can recursive exhaustive search be exponential?",
+    "a": "The branching factor repeats across many decision levels",
+    "distractors": [
+      "A recursive function always takes exponential time",
+      "The base case is O(1)",
+      "Using a stack doubles all values"
+    ],
+    "explain": "A search with b choices at d levels may visit on the order of b^d nodes."
+  },
+  {
+    "id": "concept-068",
+    "topic": "Recursion & backtracking",
+    "priority": "P2",
+    "q": "What is tail recursion?",
+    "a": "A recursive call whose result is returned without more work",
+    "distractors": [
+      "A recursive call made before any other code",
+      "Recursion that passes an array tail only",
+      "Recursion that never terminates"
+    ],
+    "explain": "Some languages optimize tail calls; Python and Java do not guarantee this optimization."
+  },
+  {
+    "id": "concept-069",
+    "topic": "Recursion & backtracking",
+    "priority": "P2",
+    "q": "When does memoization improve a recursive search?",
+    "a": "When identical subproblems recur and have reusable results",
+    "distractors": [
+      "When every state is unique and output must be enumerated",
+      "When results depend on hidden mutable state not in the key",
+      "When there is no base case"
+    ],
+    "explain": "Define a complete state key and reuse computed values to avoid repeated work."
+  },
+  {
+    "id": "concept-070",
+    "topic": "Recursion & backtracking",
+    "priority": "P3",
+    "q": "What is branch and bound?",
+    "a": "Search with bounds that rule out branches unable to beat the incumbent",
+    "distractors": [
+      "Selecting the first feasible branch always",
+      "A binary-search variant restricted to arrays",
+      "Memorizing every possible full solution"
+    ],
+    "explain": "An admissible bound supports safe optimization pruning."
+  },
+  {
+    "id": "concept-071",
+    "topic": "Trees & tries",
+    "priority": "P1",
+    "q": "What is a tree's defining structural property in graph terms?",
+    "a": "It is connected and acyclic",
+    "distractors": [
+      "Every vertex has exactly two children",
+      "It contains one directed cycle",
+      "Vertices must be sorted"
+    ],
+    "explain": "A finite undirected tree with n vertices has n-1 edges and a unique path between any pair."
+  },
+  {
+    "id": "concept-072",
+    "topic": "Trees & tries",
+    "priority": "P1",
+    "q": "What is the binary search tree ordering invariant?",
+    "a": "Left subtree keys precede the node, and right keys follow it",
+    "distractors": [
+      "Every node has exactly two children",
+      "Keys along each level must be sorted globally",
+      "The smallest key is always the root"
+    ],
+    "explain": "Duplicate handling requires a consistent rule; the invariant enables directed search."
+  },
+  {
+    "id": "concept-073",
+    "topic": "Trees & tries",
+    "priority": "P1",
+    "q": "Which traversal visits a binary search tree's keys in sorted order?",
+    "a": "Inorder traversal",
+    "distractors": [
+      "Preorder traversal",
+      "Postorder traversal",
+      "Arbitrary breadth-first traversal"
+    ],
+    "explain": "Visit the left subtree, then the node, then the right subtree."
+  },
+  {
+    "id": "concept-074",
+    "topic": "Trees & tries",
+    "priority": "P1",
+    "q": "What determines recursive tree traversal stack space?",
+    "a": "The maximum tree height",
+    "distractors": [
+      "Only the number of leaf nodes",
+      "The number of distinct key values",
+      "Always O(1)"
+    ],
+    "explain": "A balanced tree often has logarithmic height, while a skewed tree can have linear height."
+  },
+  {
+    "id": "concept-075",
+    "topic": "Trees & tries",
+    "priority": "P1",
+    "q": "What is a leaf node?",
+    "a": "A node with no children",
+    "distractors": [
+      "A node with no parent",
+      "The node with largest value",
+      "Any node with a right child"
+    ],
+    "explain": "A leaf is an endpoint in the rooted tree."
+  },
+  {
+    "id": "concept-076",
+    "topic": "Trees & tries",
+    "priority": "P2",
+    "q": "Why are self-balancing search trees useful?",
+    "a": "They keep height logarithmic under updates",
+    "distractors": [
+      "They store no references",
+      "They eliminate all comparisons",
+      "They sort arbitrary graphs"
+    ],
+    "explain": "Rotations or restructuring preserve ordering while controlling height."
+  },
+  {
+    "id": "concept-077",
+    "topic": "Trees & tries",
+    "priority": "P2",
+    "q": "What is a trie optimized for?",
+    "a": "Prefix-based string lookup",
+    "distractors": [
+      "Finding arbitrary numerical medians",
+      "Sorting floating-point numbers by value",
+      "Finding shortest weighted graph paths"
+    ],
+    "explain": "Trie edges represent symbols and shared prefixes share nodes."
+  },
+  {
+    "id": "concept-078",
+    "topic": "Trees & tries",
+    "priority": "P2",
+    "q": "What is a tree rotation used for?",
+    "a": "Rearrange local structure while preserving search-tree ordering",
+    "distractors": [
+      "Reverse all key comparisons",
+      "Delete every descendant",
+      "Convert a tree into a hash table"
+    ],
+    "explain": "Rotations can restore balance after insertion or deletion."
+  },
+  {
+    "id": "concept-079",
+    "topic": "Trees & tries",
+    "priority": "P2",
+    "q": "What does a lowest common ancestor represent?",
+    "a": "The deepest node that is an ancestor of both queried nodes",
+    "distractors": [
+      "The node with the minimum key in the entire tree",
+      "The shallowest leaf",
+      "The root in every case"
+    ],
+    "explain": "An ancestor may be the queried node itself, depending on the usual reflexive definition."
+  },
+  {
+    "id": "concept-080",
+    "topic": "Trees & tries",
+    "priority": "P3",
+    "q": "What does a segment tree usually support?",
+    "a": "Efficient associative range queries and point updates",
+    "distractors": [
+      "Constant-time arbitrary substring equality without preprocessing",
+      "Only appending data",
+      "Hash collision resolution"
+    ],
+    "explain": "Store aggregate values in nested intervals to answer common range queries in logarithmic time."
+  },
+  {
+    "id": "concept-081",
+    "topic": "Graphs & connectivity",
+    "priority": "P1",
+    "q": "What is the difference between an adjacency list and matrix?",
+    "a": "Lists store neighbors; matrices store every vertex-pair entry",
+    "distractors": [
+      "Both require exactly O(V+E) storage",
+      "Lists only represent directed graphs",
+      "Matrices cannot represent weights"
+    ],
+    "explain": "An adjacency list uses O(V+E) storage; a matrix commonly uses O(V²)."
+  },
+  {
+    "id": "concept-082",
+    "topic": "Graphs & connectivity",
+    "priority": "P1",
+    "q": "How do BFS and DFS differ?",
+    "a": "BFS explores by layers using a queue; DFS explores branches using a stack",
+    "distractors": [
+      "BFS requires a sorted graph; DFS does not",
+      "BFS uses a stack; DFS uses a priority queue",
+      "Both explore by weighted distance automatically"
+    ],
+    "explain": "BFS gives shortest edge-count distances in unweighted graphs; DFS is useful for structure and exploration."
+  },
+  {
+    "id": "concept-083",
+    "topic": "Graphs & connectivity",
+    "priority": "P1",
+    "q": "Why maintain visited state in graph traversal?",
+    "a": "Prevent repeated traversal and infinite cycling",
+    "distractors": [
+      "Guarantee weights are positive",
+      "Maintain global numerical ordering",
+      "Make adjacency lookup constant in all representations"
+    ],
+    "explain": "Visiting each vertex once bounds work and prevents cycles from causing infinite traversal."
+  },
+  {
+    "id": "concept-084",
+    "topic": "Graphs & connectivity",
+    "priority": "P1",
+    "q": "What is the complexity of a full adjacency-list BFS or DFS?",
+    "a": "O(V+E)",
+    "distractors": [
+      "O(V²+E²)",
+      "O(log V)",
+      "O(VE)"
+    ],
+    "explain": "Each vertex and each adjacency entry is processed a constant number of times."
+  },
+  {
+    "id": "concept-085",
+    "topic": "Graphs & connectivity",
+    "priority": "P1",
+    "q": "What is a topological ordering?",
+    "a": "An ordering where each directed edge goes from an earlier to a later vertex",
+    "distractors": [
+      "A numerical sorting of all node IDs",
+      "A shortest walk through every vertex",
+      "An ordering that must exist for cyclic directed graphs"
+    ],
+    "explain": "A directed acyclic graph has at least one topological ordering."
+  },
+  {
+    "id": "concept-086",
+    "topic": "Graphs & connectivity",
+    "priority": "P2",
+    "q": "When is Dijkstra's shortest-path algorithm appropriate?",
+    "a": "When edge weights are nonnegative",
+    "distractors": [
+      "When negative cycles are reachable",
+      "Only on unweighted trees",
+      "When all edge weights are negative"
+    ],
+    "explain": "Nonnegative edges justify finalizing the smallest tentative distance."
+  },
+  {
+    "id": "concept-087",
+    "topic": "Graphs & connectivity",
+    "priority": "P2",
+    "q": "What is a strongly connected component?",
+    "a": "A maximal set in which each vertex can reach every other",
+    "distractors": [
+      "A set of vertices with identical out-degree",
+      "Any path from the root",
+      "A directed edge that is always acyclic"
+    ],
+    "explain": "Mutual reachability partitions a directed graph into components."
+  },
+  {
+    "id": "concept-088",
+    "topic": "Graphs & connectivity",
+    "priority": "P2",
+    "q": "What does disjoint-set union maintain?",
+    "a": "A partition of elements into connected equivalence classes",
+    "distractors": [
+      "A sorted list of all paths",
+      "The exact distance between all node pairs",
+      "A queue of graph vertices by arrival"
+    ],
+    "explain": "Union merges components and find identifies a representative."
+  },
+  {
+    "id": "concept-089",
+    "topic": "Graphs & connectivity",
+    "priority": "P2",
+    "q": "What is a minimum spanning tree?",
+    "a": "A minimum-total-weight tree spanning a connected undirected weighted graph",
+    "distractors": [
+      "The fastest path between two specified vertices",
+      "A cycle with minimum number of edges",
+      "The shortest path from every source to every target"
+    ],
+    "explain": "It minimizes total connecting edge weight, not all pairwise distances."
+  },
+  {
+    "id": "concept-090",
+    "topic": "Graphs & connectivity",
+    "priority": "P3",
+    "q": "What does a negative-weight cycle imply for a reachable shortest-path cost downstream?",
+    "a": "No finite minimum path cost if the cycle can be repeated on the route",
+    "distractors": [
+      "Dijkstra always finds a unique answer",
+      "Every vertex in the graph is automatically affected",
+      "The cycle can be ignored safely"
+    ],
+    "explain": "Repeatedly traversing a reachable negative cycle drives path cost arbitrarily low."
+  },
+  {
+    "id": "concept-091",
+    "topic": "Dynamic programming",
+    "priority": "P1",
+    "q": "What are the defining features that often make dynamic programming useful?",
+    "a": "Overlapping subproblems and reusable optimal solutions or counts",
+    "distractors": [
+      "Unique subproblems with no reuse",
+      "A need to sort all inputs",
+      "Random choice at each step"
+    ],
+    "explain": "DP stores state results and combines them according to a recurrence."
+  },
+  {
+    "id": "concept-092",
+    "topic": "Dynamic programming",
+    "priority": "P1",
+    "q": "What is a DP state?",
+    "a": "The information needed to define a subproblem uniquely",
+    "distractors": [
+      "The entire execution history necessarily",
+      "Only a loop counter",
+      "A random guess at the final answer"
+    ],
+    "explain": "A correct state contains enough information to determine future decisions or results."
+  },
+  {
+    "id": "concept-093",
+    "topic": "Dynamic programming",
+    "priority": "P1",
+    "q": "What is a recurrence relation in DP?",
+    "a": "An equation expressing a state using other states",
+    "distractors": [
+      "A list of arbitrary choices",
+      "A physical memory address",
+      "A bound on the number of variables only"
+    ],
+    "explain": "Transitions must identify which previously solved states contribute to the result."
+  },
+  {
+    "id": "concept-094",
+    "topic": "Dynamic programming",
+    "priority": "P1",
+    "q": "What distinguishes top-down and bottom-up DP?",
+    "a": "Top-down memoizes recursion; bottom-up evaluates states in dependency order",
+    "distractors": [
+      "Top-down must be exponential; bottom-up always constant",
+      "Top-down uses no storage",
+      "Bottom-up must use recursion"
+    ],
+    "explain": "Both may compute the same recurrence using different evaluation strategies."
+  },
+  {
+    "id": "concept-095",
+    "topic": "Dynamic programming",
+    "priority": "P1",
+    "q": "Why are base cases important in DP?",
+    "a": "They anchor recurrence values and prevent invalid dependencies",
+    "distractors": [
+      "They force every state to equal zero",
+      "They make state definitions unnecessary",
+      "They eliminate all loops"
+    ],
+    "explain": "Boundary conditions provide known answers to the smallest valid subproblems."
+  },
+  {
+    "id": "concept-096",
+    "topic": "Dynamic programming",
+    "priority": "P2",
+    "q": "How is DP time complexity commonly estimated?",
+    "a": "Number of reachable states times work per state",
+    "distractors": [
+      "Number of states squared regardless of transitions",
+      "Only maximum recursion depth",
+      "Always O(n)"
+    ],
+    "explain": "Account for transition enumeration and state representation costs."
+  },
+  {
+    "id": "concept-097",
+    "topic": "Dynamic programming",
+    "priority": "P2",
+    "q": "When is rolling-array optimization valid?",
+    "a": "When future states need only a limited subset of earlier states",
+    "distractors": [
+      "Whenever every previous state may still be queried",
+      "When recurrence dependencies are unknown",
+      "When all states must be retained for reconstruction"
+    ],
+    "explain": "Discarding old states is safe only when no future dependency requires them."
+  },
+  {
+    "id": "concept-098",
+    "topic": "Dynamic programming",
+    "priority": "P2",
+    "q": "Why can iteration order matter in a knapsack-style DP update?",
+    "a": "It controls whether updated states may reuse the same item",
+    "distractors": [
+      "It affects only variable naming",
+      "All iteration orders are equivalent",
+      "It changes the meaning of item weights"
+    ],
+    "explain": "Backward capacity iteration can prevent multiple use of the current item in a 0/1 recurrence."
+  },
+  {
+    "id": "concept-099",
+    "topic": "Dynamic programming",
+    "priority": "P2",
+    "q": "What is optimal substructure?",
+    "a": "An optimal solution can be expressed through optimal compatible subsolutions",
+    "distractors": [
+      "Every local choice must be globally optimal",
+      "The input contains only one solution",
+      "Problems must always be solved greedily"
+    ],
+    "explain": "Optimal substructure justifies combining state results when transitions preserve the needed information."
+  },
+  {
+    "id": "concept-100",
+    "topic": "Dynamic programming",
+    "priority": "P3",
+    "q": "What is state compression in DP?",
+    "a": "Representing states compactly or eliminating redundant dimensions",
+    "distractors": [
+      "Replacing every state with a random hash",
+      "Removing base cases",
+      "Using only the final result before computing it"
+    ],
+    "explain": "Bitmasks or reduced dimensions can decrease storage, provided the state remains sufficient."
+  },
+  {
+    "id": "concept-101",
+    "topic": "Greedy & intervals",
+    "priority": "P1",
+    "q": "What defines a greedy algorithm?",
+    "a": "It makes a locally preferred choice at each step without revisiting prior choices",
+    "distractors": [
+      "It enumerates every possible solution",
+      "It stores every overlapping subproblem",
+      "It chooses actions uniformly at random"
+    ],
+    "explain": "Greedy algorithms need a proof that local decisions preserve a globally optimal solution."
+  },
+  {
+    "id": "concept-102",
+    "topic": "Greedy & intervals",
+    "priority": "P1",
+    "q": "How does a greedy algorithm differ from dynamic programming?",
+    "a": "Greedy commits to a choice; DP compares state transitions",
+    "distractors": [
+      "Greedy always has worse complexity",
+      "DP never uses an optimization objective",
+      "They always compute the same intermediate states"
+    ],
+    "explain": "A greedy rule can be faster but must be justified; DP can account for competing decisions."
+  },
+  {
+    "id": "concept-103",
+    "topic": "Greedy & intervals",
+    "priority": "P1",
+    "q": "What is a counterexample to a greedy rule?",
+    "a": "A valid instance where its local choices produce a nonoptimal result",
+    "distractors": [
+      "An instance where the greedy rule succeeds",
+      "A proof by induction of correctness",
+      "An input with no elements by definition"
+    ],
+    "explain": "One failed instance is enough to disprove a universal correctness claim."
+  },
+  {
+    "id": "concept-104",
+    "topic": "Greedy & intervals",
+    "priority": "P1",
+    "q": "What is an interval overlap condition for half-open intervals [a,b) and [c,d)?",
+    "a": "max(a,c) < min(b,d)",
+    "distractors": [
+      "max(a,c) <= max(b,d)",
+      "a must equal c",
+      "b must equal d"
+    ],
+    "explain": "The intersection is nonempty only when the later start is strictly before the earlier end."
+  },
+  {
+    "id": "concept-105",
+    "topic": "Greedy & intervals",
+    "priority": "P2",
+    "q": "Why can earliest finishing time be useful for selecting nonoverlapping intervals?",
+    "a": "It leaves as much remaining room as possible for later choices",
+    "distractors": [
+      "It guarantees maximum total duration for every objective",
+      "It minimizes start time necessarily",
+      "It always maximizes the sum of weights"
+    ],
+    "explain": "An exchange argument proves optimal cardinality for the unweighted interval scheduling objective."
+  },
+  {
+    "id": "concept-106",
+    "topic": "Greedy & intervals",
+    "priority": "P2",
+    "q": "What is an exchange argument?",
+    "a": "Show an optimal solution can adopt the greedy choice without becoming worse",
+    "distractors": [
+      "Swap all elements until they are sorted",
+      "Prove every local minimum is global",
+      "Measure the number of swaps only"
+    ],
+    "explain": "Repeatedly making safe exchanges connects a greedy solution to an optimal one."
+  },
+  {
+    "id": "concept-107",
+    "topic": "Greedy & intervals",
+    "priority": "P2",
+    "q": "When might greedy selection by value-to-weight ratio be correct?",
+    "a": "Fractional knapsack with divisible items",
+    "distractors": [
+      "Every 0/1 knapsack instance",
+      "Every weighted interval problem",
+      "Every shortest-path problem with negative edges"
+    ],
+    "explain": "Divisibility allows using remaining capacity on a fraction of an item; the same rule is not generally optimal for indivisible items."
+  },
+  {
+    "id": "concept-108",
+    "topic": "Greedy & intervals",
+    "priority": "P2",
+    "q": "What is a sweep-line algorithm?",
+    "a": "Process sorted events while maintaining the active set",
+    "distractors": [
+      "Randomly sample positions on a line",
+      "Explore a graph level by level",
+      "Repeatedly sort each independent interval"
+    ],
+    "explain": "Events mark changes in active intervals or geometric structures."
+  },
+  {
+    "id": "concept-109",
+    "topic": "Greedy & intervals",
+    "priority": "P2",
+    "q": "Why does tie-breaking matter for interval algorithms?",
+    "a": "It can affect whether touching endpoints count as simultaneous",
+    "distractors": [
+      "Equal endpoints always require arbitrary behavior",
+      "Tie-breaking changes the actual numerical endpoints",
+      "It eliminates the need for an overlap definition"
+    ],
+    "explain": "Define closed or half-open intervals, then process equal-coordinate events consistently."
+  },
+  {
+    "id": "concept-110",
+    "topic": "Greedy & intervals",
+    "priority": "P3",
+    "q": "What is an approximation ratio for a minimization algorithm?",
+    "a": "A bound on its solution cost relative to the optimum",
+    "distractors": [
+      "The fraction of inputs read",
+      "A measure of CPU clock speed",
+      "The probability it terminates"
+    ],
+    "explain": "For nonnegative costs, an α-approximation guarantees cost at most α times optimum under its assumptions."
+  },
+  {
+    "id": "concept-111",
+    "topic": "Bit manipulation & mathematics",
+    "priority": "P1",
+    "q": "What does bitwise AND do at each bit?",
+    "a": "Returns 1 only when both bits are 1",
+    "distractors": [
+      "Returns 1 when either bit is 1",
+      "Returns 1 when bits differ",
+      "Flips each bit independently"
+    ],
+    "explain": "AND is useful for testing or clearing selected bits with a mask."
+  },
+  {
+    "id": "concept-112",
+    "topic": "Bit manipulation & mathematics",
+    "priority": "P1",
+    "q": "What does bitwise XOR do at each bit?",
+    "a": "Returns 1 exactly when bits differ",
+    "distractors": [
+      "Returns 1 only when both bits are 1",
+      "Always returns the left operand",
+      "Returns 1 whenever the right bit is 0"
+    ],
+    "explain": "XOR is self-inverse: x XOR x is zero and x XOR zero is x."
+  },
+  {
+    "id": "concept-113",
+    "topic": "Bit manipulation & mathematics",
+    "priority": "P1",
+    "q": "What does x & (x-1) do for a positive integer x?",
+    "a": "Clears the least significant set bit",
+    "distractors": [
+      "Sets every trailing zero",
+      "Doubles x",
+      "Reverses its binary representation"
+    ],
+    "explain": "Subtracting one flips the trailing zeros and the first one, then AND removes that one."
+  },
+  {
+    "id": "concept-114",
+    "topic": "Bit manipulation & mathematics",
+    "priority": "P1",
+    "q": "What is integer overflow?",
+    "a": "A calculation exceeds the representable range of its integer type",
+    "distractors": [
+      "A floating-point value has a fractional part",
+      "A number is negative",
+      "A variable has no assigned value"
+    ],
+    "explain": "Fixed-width integer arithmetic may wrap or signal an error depending on language and operation."
+  },
+  {
+    "id": "concept-115",
+    "topic": "Bit manipulation & mathematics",
+    "priority": "P1",
+    "q": "What is a prime number?",
+    "a": "An integer greater than one with exactly two positive divisors",
+    "distractors": [
+      "Every odd integer",
+      "Any number divisible by itself",
+      "Any positive integer including one"
+    ],
+    "explain": "The only positive divisors are 1 and the prime itself."
+  },
+  {
+    "id": "concept-116",
+    "topic": "Bit manipulation & mathematics",
+    "priority": "P2",
+    "q": "Why can trial division stop at the square root of a positive integer?",
+    "a": "Any composite factor pair has at least one factor at most its square root",
+    "distractors": [
+      "Every integer is prime above its square root",
+      "No factor can exceed the square root",
+      "All larger integers are even"
+    ],
+    "explain": "If both factors exceeded the square root, their product would exceed the number."
+  },
+  {
+    "id": "concept-117",
+    "topic": "Bit manipulation & mathematics",
+    "priority": "P2",
+    "q": "What is modular arithmetic?",
+    "a": "Arithmetic on remainders modulo a specified positive integer",
+    "distractors": [
+      "Arithmetic that always uses floating-point values",
+      "Arithmetic that removes negative results without a modulus",
+      "Arithmetic on hexadecimal digits only"
+    ],
+    "explain": "Congruence groups integers with equal remainders and supports many algebraic operations."
+  },
+  {
+    "id": "concept-118",
+    "topic": "Bit manipulation & mathematics",
+    "priority": "P2",
+    "q": "What is the Euclidean algorithm based on?",
+    "a": "gcd(a,b) equals gcd(b,a mod b) when b is nonzero",
+    "distractors": [
+      "gcd equals the larger operand",
+      "The product of operands equals their gcd",
+      "gcd requires factoring both numbers fully"
+    ],
+    "explain": "Repeated remainder operations reduce the problem until the second operand is zero."
+  },
+  {
+    "id": "concept-119",
+    "topic": "Bit manipulation & mathematics",
+    "priority": "P2",
+    "q": "What does a bitmask represent?",
+    "a": "A collection of Boolean flags encoded in bits",
+    "distractors": [
+      "A sorted list of arbitrary strings",
+      "A floating-point precision guarantee",
+      "A graph's shortest path length"
+    ],
+    "explain": "Each bit can indicate whether an item or condition is selected."
+  },
+  {
+    "id": "concept-120",
+    "topic": "Bit manipulation & mathematics",
+    "priority": "P3",
+    "q": "Why should floating-point results often be compared with tolerances?",
+    "a": "Finite binary representation and rounding can cause small numerical errors",
+    "distractors": [
+      "Floating-point arithmetic is always random",
+      "Equal real numbers must always have different representations",
+      "Integers cannot be converted to floating point"
+    ],
+    "explain": "Use absolute and relative tolerances suited to the magnitude and application."
+  },
+  {
+    "id": "concept-121",
+    "topic": "Object-oriented design",
+    "priority": "P1",
+    "q": "What is encapsulation?",
+    "a": "Bundling state and behavior while controlling access to preserve invariants",
+    "distractors": [
+      "Copying all fields into global variables",
+      "Sharing every private attribute publicly",
+      "Making all classes inherit one base class"
+    ],
+    "explain": "Encapsulation gives callers a stable interface while protecting representation details."
+  },
+  {
+    "id": "concept-122",
+    "topic": "Object-oriented design",
+    "priority": "P1",
+    "q": "What is abstraction?",
+    "a": "Expose essential behavior while hiding unnecessary implementation details",
+    "distractors": [
+      "Make every field public",
+      "Duplicate the same code across implementations",
+      "Prevent all use of interfaces"
+    ],
+    "explain": "Clients reason about what a component does without needing to know exactly how it works."
+  },
+  {
+    "id": "concept-123",
+    "topic": "Object-oriented design",
+    "priority": "P1",
+    "q": "What is polymorphism?",
+    "a": "Different implementations satisfy a common behavioral interface",
+    "distractors": [
+      "One object must have exactly one method",
+      "A class can contain only primitive fields",
+      "Code must inspect every concrete type manually"
+    ],
+    "explain": "A caller can interact uniformly with interchangeable implementations."
+  },
+  {
+    "id": "concept-124",
+    "topic": "Object-oriented design",
+    "priority": "P1",
+    "q": "What does inheritance normally express?",
+    "a": "An is-a specialization relationship",
+    "distractors": [
+      "A has-a containment relationship only",
+      "A request to copy unrelated code",
+      "A mandatory global dependency"
+    ],
+    "explain": "Use inheritance when the specialized object can fulfill the base type's contract."
+  },
+  {
+    "id": "concept-125",
+    "topic": "Object-oriented design",
+    "priority": "P1",
+    "q": "What does composition normally express?",
+    "a": "A component contains or delegates to other components",
+    "distractors": [
+      "Every component extends the same superclass",
+      "All behavior must be static",
+      "Every method modifies global state"
+    ],
+    "explain": "Composition can combine independent behaviors without tight inheritance coupling."
+  },
+  {
+    "id": "concept-126",
+    "topic": "Object-oriented design",
+    "priority": "P1",
+    "q": "What is an object invariant?",
+    "a": "A property that valid object states must maintain",
+    "distractors": [
+      "A method that never accepts arguments",
+      "A field that cannot be accessed by any method",
+      "An object's current memory address"
+    ],
+    "explain": "Constructors and public operations should establish and preserve valid state."
+  },
+  {
+    "id": "concept-127",
+    "topic": "Object-oriented design",
+    "priority": "P2",
+    "q": "What is the single-responsibility principle?",
+    "a": "A component should have a coherent reason to change",
+    "distractors": [
+      "Every class should have exactly one line",
+      "A component should perform every related task",
+      "Every class needs a subclass"
+    ],
+    "explain": "Separate concerns to reduce unrelated changes and improve testability."
+  },
+  {
+    "id": "concept-128",
+    "topic": "Object-oriented design",
+    "priority": "P2",
+    "q": "What is dependency injection?",
+    "a": "Provide required collaborators from outside the component",
+    "distractors": [
+      "Create all dependencies in hidden global variables",
+      "Duplicate collaborators in every method",
+      "Make every dependency a superclass"
+    ],
+    "explain": "Passing collaborators explicitly makes them replaceable and easier to test."
+  },
+  {
+    "id": "concept-129",
+    "topic": "Object-oriented design",
+    "priority": "P2",
+    "q": "What is the Liskov substitution principle?",
+    "a": "A subtype should preserve the behavioral promises of its base type",
+    "distractors": [
+      "A subtype may violate any inherited contract",
+      "Every type must use one constructor",
+      "Superclass methods cannot have preconditions"
+    ],
+    "explain": "Client code should not break when given a legitimate subtype."
+  },
+  {
+    "id": "concept-130",
+    "topic": "Object-oriented design",
+    "priority": "P3",
+    "q": "What is the difference between an interface contract and an implementation detail?",
+    "a": "The contract specifies observable promises; the implementation describes how they are achieved",
+    "distractors": [
+      "They must always expose identical source code",
+      "Implementation details must be public",
+      "A contract dictates every private field"
+    ],
+    "explain": "Changing internals is safer if observable guarantees remain intact."
+  },
+  {
+    "id": "concept-131",
+    "topic": "Python language",
+    "priority": "P1",
+    "q": "How does Python assignment of a mutable object work?",
+    "a": "It binds another name to the object rather than copying it",
+    "distractors": [
+      "It deep-copies the object by default",
+      "It converts the object into a tuple",
+      "It permanently freezes the object"
+    ],
+    "explain": "Mutating through one alias can affect other references to that object."
+  },
+  {
+    "id": "concept-132",
+    "topic": "Python language",
+    "priority": "P1",
+    "q": "What is the difference between a list and a tuple?",
+    "a": "A list is mutable; a tuple's element references cannot be reassigned",
+    "distractors": [
+      "Tuples are always sorted",
+      "Lists cannot hold different types",
+      "Tuples automatically deep-freeze their elements"
+    ],
+    "explain": "Tuple contents may themselves reference mutable objects."
+  },
+  {
+    "id": "concept-133",
+    "topic": "Python language",
+    "priority": "P1",
+    "q": "What is the difference between is and == in Python?",
+    "a": "is tests identity; == tests value equality",
+    "distractors": [
+      "Both always test identity",
+      "is compares numerical magnitude",
+      "== compares memory addresses only"
+    ],
+    "explain": "Use is for identity checks such as None and == for ordinary value comparison."
+  },
+  {
+    "id": "concept-134",
+    "topic": "Python language",
+    "priority": "P1",
+    "q": "What does a Python generator yield?",
+    "a": "Values lazily as iteration requests them",
+    "distractors": [
+      "Every value stored eagerly before iteration",
+      "Only Boolean values",
+      "A copied list on each step"
+    ],
+    "explain": "Generators preserve execution state and can avoid storing a large sequence."
+  },
+  {
+    "id": "concept-135",
+    "topic": "Python language",
+    "priority": "P1",
+    "q": "Why is a mutable default argument risky?",
+    "a": "The same default object is reused across calls",
+    "distractors": [
+      "The function cannot accept arguments",
+      "Python automatically copies it every call",
+      "The default is evaluated only after return"
+    ],
+    "explain": "Use None as a sentinel and allocate a new mutable object inside the function when needed."
+  },
+  {
+    "id": "concept-136",
+    "topic": "Python language",
+    "priority": "P1",
+    "q": "What does a context manager provide?",
+    "a": "Structured setup and cleanup around a with block",
+    "distractors": [
+      "Automatic exception swallowing in all cases",
+      "A guaranteed parallel thread",
+      "A global variable scope"
+    ],
+    "explain": "It is useful for files and other resources that need cleanup even on exceptions."
+  },
+  {
+    "id": "concept-137",
+    "topic": "Python language",
+    "priority": "P2",
+    "q": "What is the difference between shallow and deep copying?",
+    "a": "Shallow copying shares nested references; deep copying recursively copies supported contents",
+    "distractors": [
+      "Shallow copying never creates a new container",
+      "Deep copying always freezes data",
+      "Both always copy only references"
+    ],
+    "explain": "Choose based on ownership and mutation requirements, mindful of custom copy behavior."
+  },
+  {
+    "id": "concept-138",
+    "topic": "Python language",
+    "priority": "P2",
+    "q": "What does Python's iterator protocol require?",
+    "a": "An iterator provides __next__ and __iter__, raising StopIteration when exhausted",
+    "distractors": [
+      "Every iterator must have a known length",
+      "All iterators must be reversible",
+      "Iterators must produce a list"
+    ],
+    "explain": "Iteration requests successive values through a consistent protocol."
+  },
+  {
+    "id": "concept-139",
+    "topic": "Python language",
+    "priority": "P2",
+    "q": "What is a decorator?",
+    "a": "A callable that transforms or wraps a function or class",
+    "distractors": [
+      "A variable that cannot be changed",
+      "A statement for deleting attributes",
+      "A way to declare an integer type"
+    ],
+    "explain": "Decorators can implement logging, caching or access control while preserving the calling interface."
+  },
+  {
+    "id": "concept-140",
+    "topic": "Python language",
+    "priority": "P3",
+    "q": "Why can CPU-bound pure Python threads fail to scale in ordinary GIL-enabled CPython?",
+    "a": "The GIL limits simultaneous execution of Python bytecode",
+    "distractors": [
+      "Threads cannot share memory in Python",
+      "All Python programs use only one CPU process",
+      "Thread scheduling guarantees perfect parallelism"
+    ],
+    "explain": "Consider multiprocessing or native code that releases the GIL; free-threaded builds differ."
+  },
+  {
+    "id": "concept-141",
+    "topic": "Java language",
+    "priority": "P1",
+    "q": "What is the difference between Java primitive and reference types?",
+    "a": "Primitives hold primitive values; reference variables refer to objects or null",
+    "distractors": [
+      "All types are object references",
+      "Every primitive is immutable because it is a class",
+      "References always store a deep object copy"
+    ],
+    "explain": "Assignment of a reference copies the reference, allowing aliases."
+  },
+  {
+    "id": "concept-142",
+    "topic": "Java language",
+    "priority": "P1",
+    "q": "Is Java argument passing by value or by reference?",
+    "a": "Always by value, including copied object references",
+    "distractors": [
+      "Always by reference to the caller's variable",
+      "By value only for static methods",
+      "By reference only for arrays"
+    ],
+    "explain": "A callee can mutate an object it references but cannot rebind the caller's variable."
+  },
+  {
+    "id": "concept-143",
+    "topic": "Java language",
+    "priority": "P1",
+    "q": "What is the usual difference between == and equals for Java objects?",
+    "a": "== compares references; equals can define logical equality",
+    "distractors": [
+      "== always compares object contents",
+      "equals always compares memory addresses",
+      "Both compare only hash codes"
+    ],
+    "explain": "String and domain-object comparisons usually require appropriately defined equals."
+  },
+  {
+    "id": "concept-144",
+    "topic": "Java language",
+    "priority": "P1",
+    "q": "Why must hashCode be consistent with equals?",
+    "a": "Equal objects must have equal hash codes for hash-based collections",
+    "distractors": [
+      "Different objects must always have different hash codes",
+      "hashCode must return a unique object ID",
+      "equals must be removed from map keys"
+    ],
+    "explain": "Unequal objects may collide; consistency allows correct bucket lookup."
+  },
+  {
+    "id": "concept-145",
+    "topic": "Java language",
+    "priority": "P1",
+    "q": "What does final mean for a Java variable reference?",
+    "a": "The reference cannot be reassigned after initialization",
+    "distractors": [
+      "The referenced object is always deeply immutable",
+      "The object cannot be passed as an argument",
+      "All fields become public"
+    ],
+    "explain": "A final reference may still refer to an object whose internal state changes."
+  },
+  {
+    "id": "concept-146",
+    "topic": "Java language",
+    "priority": "P1",
+    "q": "What is an interface useful for?",
+    "a": "Defining a contract that multiple classes can implement",
+    "distractors": [
+      "Forcing all classes to share the same field layout",
+      "Creating objects without any implementation",
+      "Avoiding all method signatures"
+    ],
+    "explain": "Interfaces support polymorphism and decouple consumers from concrete implementations."
+  },
+  {
+    "id": "concept-147",
+    "topic": "Java language",
+    "priority": "P2",
+    "q": "What is method overriding?",
+    "a": "A subclass provides an implementation of an inherited instance method with compatible signature",
+    "distractors": [
+      "One class declares unrelated methods of different names",
+      "A method calls itself recursively",
+      "A method changes only its parameter names"
+    ],
+    "explain": "Dynamic dispatch selects the overriding implementation at runtime."
+  },
+  {
+    "id": "concept-148",
+    "topic": "Java language",
+    "priority": "P2",
+    "q": "What is method overloading?",
+    "a": "Multiple methods share a name but differ in parameter signatures",
+    "distractors": [
+      "A subclass changes an inherited implementation",
+      "One method runs multiple threads",
+      "A method has two return types for identical parameters"
+    ],
+    "explain": "Overload resolution is based on compile-time applicable signatures; return type alone is insufficient."
+  },
+  {
+    "id": "concept-149",
+    "topic": "Java language",
+    "priority": "P2",
+    "q": "What is the distinction between checked and unchecked Java exceptions?",
+    "a": "Checked exceptions generally require handling or declaration; unchecked exceptions do not",
+    "distractors": [
+      "Checked exceptions never occur at runtime",
+      "Unchecked exceptions are not throwable objects",
+      "Both must always be declared"
+    ],
+    "explain": "Unchecked exceptions include RuntimeException subclasses and Error; use exception handling deliberately."
+  },
+  {
+    "id": "concept-150",
+    "topic": "Java language",
+    "priority": "P3",
+    "q": "What is a Java generic type useful for?",
+    "a": "Compile-time type safety and reusable parameterized abstractions",
+    "distractors": [
+      "Guaranteeing all runtime type information is retained",
+      "Avoiding type checks at compile time",
+      "Automatically converting every object to an integer"
+    ],
+    "explain": "Generics improve reusable collection APIs; many type parameters are erased at runtime."
+  },
+  {
+    "id": "concept-151",
+    "topic": "Systems & databases",
+    "priority": "P1",
+    "q": "What distinguishes a process from a thread?",
+    "a": "Processes generally have separate address spaces; threads in a process share memory",
+    "distractors": [
+      "Threads always have separate virtual memory spaces",
+      "Processes cannot run concurrently",
+      "Threads cannot execute code"
+    ],
+    "explain": "Threads typically share process resources but have their own execution stacks."
+  },
+  {
+    "id": "concept-152",
+    "topic": "Systems & databases",
+    "priority": "P1",
+    "q": "What is a race condition?",
+    "a": "Outcome depends on timing of unsynchronized concurrent operations",
+    "distractors": [
+      "Two functions return identical values",
+      "An algorithm runs in linear time",
+      "A process waits for disk by design"
+    ],
+    "explain": "Concurrent access to shared mutable state can violate expected behavior."
+  },
+  {
+    "id": "concept-153",
+    "topic": "Systems & databases",
+    "priority": "P1",
+    "q": "What is a deadlock?",
+    "a": "Participants wait indefinitely for resources or actions held by one another",
+    "distractors": [
+      "The CPU completes all queued operations",
+      "A cache misses a value",
+      "A program uses only one thread by definition"
+    ],
+    "explain": "Circular waiting can cause deadlock; consistent resource ordering is one prevention technique."
+  },
+  {
+    "id": "concept-154",
+    "topic": "Systems & databases",
+    "priority": "P1",
+    "q": "What is the benefit of a database index?",
+    "a": "Accelerate suitable reads using an auxiliary structure",
+    "distractors": [
+      "Guarantee every query is constant time",
+      "Remove the need for storage",
+      "Make all writes faster"
+    ],
+    "explain": "Indexes add storage and maintenance costs, so choose them for actual query patterns."
+  },
+  {
+    "id": "concept-155",
+    "topic": "Systems & databases",
+    "priority": "P1",
+    "q": "What is the purpose of a primary key?",
+    "a": "Uniquely identify a row",
+    "distractors": [
+      "Encrypt every column",
+      "Order rows physically in every DBMS",
+      "Automatically duplicate each row"
+    ],
+    "explain": "A primary key enforces identity within a table."
+  },
+  {
+    "id": "concept-156",
+    "topic": "Systems & databases",
+    "priority": "P1",
+    "q": "What does a foreign key establish?",
+    "a": "A reference constrained to a candidate key in another or the same table",
+    "distractors": [
+      "A guarantee of sorted data",
+      "A duplicate primary key without validation",
+      "A data compression format"
+    ],
+    "explain": "Foreign keys support referential integrity across related records."
+  },
+  {
+    "id": "concept-157",
+    "topic": "Systems & databases",
+    "priority": "P2",
+    "q": "What does ACID atomicity mean?",
+    "a": "A transaction's changes take effect together or not at all",
+    "distractors": [
+      "Every transaction runs at the exact same speed",
+      "The database contains only one table",
+      "Each read sees every concurrent uncommitted write"
+    ],
+    "explain": "Atomicity protects against partial application of a unit of work."
+  },
+  {
+    "id": "concept-158",
+    "topic": "Systems & databases",
+    "priority": "P2",
+    "q": "How does an inner join differ from a left join?",
+    "a": "Inner joins return matching rows; left joins also retain unmatched left rows",
+    "distractors": [
+      "Both always retain all rows from both sides",
+      "An inner join sorts output by default",
+      "A left join cannot use a join condition"
+    ],
+    "explain": "Unmatched right-side columns in a left join are represented by NULL."
+  },
+  {
+    "id": "concept-159",
+    "topic": "Systems & databases",
+    "priority": "P2",
+    "q": "What is database normalization aimed at?",
+    "a": "Reducing redundant data and update anomalies",
+    "distractors": [
+      "Maximizing duplicated columns",
+      "Encrypting all values",
+      "Removing relational constraints"
+    ],
+    "explain": "Decompose tables based on dependencies while preserving meaningful relationships."
+  },
+  {
+    "id": "concept-160",
+    "topic": "Systems & databases",
+    "priority": "P3",
+    "q": "What is transaction isolation concerned with?",
+    "a": "Controlling visibility and interference among concurrent transactions",
+    "distractors": [
+      "Preventing all disk failures",
+      "Eliminating the need for rollback",
+      "Fixing the physical row order"
+    ],
+    "explain": "Isolation levels define which concurrent phenomena can occur; stronger isolation may reduce concurrency."
+  },
+  {
+    "id": "concept-161",
+    "topic": "Matrices & image computing",
+    "priority": "P1",
+    "q": "What is the area complexity of visiting each element in an R-by-C matrix once?",
+    "a": "O(RC)",
+    "distractors": [
+      "O(R+C)",
+      "O(log RC)",
+      "O(R²C²)"
+    ],
+    "explain": "There are R times C cells; account separately for auxiliary storage."
+  },
+  {
+    "id": "concept-162",
+    "topic": "Matrices & image computing",
+    "priority": "P1",
+    "q": "What is the difference between 4-neighbor and 8-neighbor pixel connectivity?",
+    "a": "8-neighbor includes diagonals in addition to orthogonal neighbors",
+    "distractors": [
+      "4-neighbor includes every pixel in a row",
+      "8-neighbor excludes orthogonal neighbors",
+      "They are identical for every image"
+    ],
+    "explain": "Connectivity definitions can change connected-component counts."
+  },
+  {
+    "id": "concept-163",
+    "topic": "Matrices & image computing",
+    "priority": "P1",
+    "q": "What is a convolution kernel conceptually?",
+    "a": "A small weighted neighborhood operator applied across an input",
+    "distractors": [
+      "A label assigned to a whole image",
+      "A list of patient IDs",
+      "A global sorting function"
+    ],
+    "explain": "Weighted local combinations detect or transform spatial patterns; CNN libraries often implement cross-correlation."
+  },
+  {
+    "id": "concept-164",
+    "topic": "Matrices & image computing",
+    "priority": "P1",
+    "q": "What is image normalization used for?",
+    "a": "Put input intensity values on a consistent scale",
+    "distractors": [
+      "Guarantee model generalization",
+      "Automatically correct incorrect labels",
+      "Remove the need for train-test separation"
+    ],
+    "explain": "Use consistent preprocessing and estimate any learned statistics on training data."
+  },
+  {
+    "id": "concept-165",
+    "topic": "Matrices & image computing",
+    "priority": "P1",
+    "q": "What are image channels?",
+    "a": "Separate planes of values representing information such as color",
+    "distractors": [
+      "Separate training folds",
+      "Independent patient records necessarily",
+      "The predicted class index only"
+    ],
+    "explain": "An RGB image usually has three channels; grayscale commonly has one."
+  },
+  {
+    "id": "concept-166",
+    "topic": "Matrices & image computing",
+    "priority": "P2",
+    "q": "What is the purpose of padding around a convolution input?",
+    "a": "Control output size and boundary behavior",
+    "distractors": [
+      "Add true new measurements outside the image",
+      "Guarantee every pixel retains its exact value",
+      "Eliminate the kernel operation"
+    ],
+    "explain": "Zero, reflection or other padding choices impose different boundary assumptions."
+  },
+  {
+    "id": "concept-167",
+    "topic": "Matrices & image computing",
+    "priority": "P2",
+    "q": "What is stride in a sliding image operation?",
+    "a": "The step size of the window between positions",
+    "distractors": [
+      "The number of channels always",
+      "The numerical scale applied to a label",
+      "The size of the patient cohort"
+    ],
+    "explain": "Larger stride commonly reduces spatial output resolution."
+  },
+  {
+    "id": "concept-168",
+    "topic": "Matrices & image computing",
+    "priority": "P2",
+    "q": "What is semantic segmentation?",
+    "a": "Predict a class label for each pixel",
+    "distractors": [
+      "Predict a single label for the whole image only",
+      "Return a table of image filenames",
+      "Predict only a bounding box center"
+    ],
+    "explain": "Semantic segmentation assigns categories to spatial locations; instance segmentation also separates instances."
+  },
+  {
+    "id": "concept-169",
+    "topic": "Matrices & image computing",
+    "priority": "P2",
+    "q": "Why can patch-based microscopy training require patient-level evaluation?",
+    "a": "Patches from a patient are correlated and are not independent patients",
+    "distractors": [
+      "Every patch is necessarily a different clinical case",
+      "Patches always have perfect labels",
+      "Using patches eliminates stain variation"
+    ],
+    "explain": "Aggregate predictions meaningfully and split by patient before generating or selecting patches."
+  },
+  {
+    "id": "concept-170",
+    "topic": "Matrices & image computing",
+    "priority": "P3",
+    "q": "What does receptive field mean in a CNN?",
+    "a": "The input region capable of influencing a feature activation",
+    "distractors": [
+      "The number of model classes",
+      "The total count of training patients",
+      "The size of a batch in memory"
+    ],
+    "explain": "Layer depth, kernel size, dilation and stride affect receptive field."
+  },
+  {
+    "id": "concept-171",
+    "topic": "Probability & statistics",
+    "priority": "P1",
+    "q": "What does conditional probability P(A given B) measure?",
+    "a": "Probability of A under the condition that B occurred",
+    "distractors": [
+      "Probability of neither event",
+      "Probability of B regardless of A",
+      "The sum of all probabilities"
+    ],
+    "explain": "When P(B)>0, it equals P(A and B) divided by P(B)."
+  },
+  {
+    "id": "concept-172",
+    "topic": "Probability & statistics",
+    "priority": "P1",
+    "q": "What does independence between events imply?",
+    "a": "Knowing one event occurred does not change the probability of the other",
+    "distractors": [
+      "The events can never occur together",
+      "Both must have equal probabilities",
+      "Their probabilities must both be one"
+    ],
+    "explain": "For independent events, the joint probability factors into the product of marginal probabilities."
+  },
+  {
+    "id": "concept-173",
+    "topic": "Probability & statistics",
+    "priority": "P1",
+    "q": "What is the mean of a numerical sample?",
+    "a": "Sum of values divided by sample size",
+    "distractors": [
+      "Middle ordered value",
+      "Most frequent value",
+      "Difference between maximum and minimum"
+    ],
+    "explain": "The arithmetic mean summarizes center but is sensitive to extreme observations."
+  },
+  {
+    "id": "concept-174",
+    "topic": "Probability & statistics",
+    "priority": "P1",
+    "q": "What does variance measure?",
+    "a": "Average squared deviation from the mean, with estimator conventions",
+    "distractors": [
+      "The number of distinct categories",
+      "The maximum observed value",
+      "The probability of any event"
+    ],
+    "explain": "Variance is a measure of spread in squared units; standard deviation returns original units."
+  },
+  {
+    "id": "concept-175",
+    "topic": "Probability & statistics",
+    "priority": "P1",
+    "q": "What does a confidence interval procedure with 95% coverage mean?",
+    "a": "Over repeated appropriate samples, about 95% of such intervals contain the fixed parameter",
+    "distractors": [
+      "A particular computed interval has a 95% frequentist probability for its fixed parameter",
+      "95% of all raw data must fall inside every interval",
+      "The null hypothesis is true 95% of the time"
+    ],
+    "explain": "Coverage depends on sampling assumptions and the chosen interval construction."
+  },
+  {
+    "id": "concept-176",
+    "topic": "Probability & statistics",
+    "priority": "P1",
+    "q": "What is a p-value?",
+    "a": "Probability under the null of results at least as extreme as observed, under the test assumptions",
+    "distractors": [
+      "Probability that the null hypothesis is true",
+      "Probability an experiment will replicate",
+      "Size of the observed effect"
+    ],
+    "explain": "A p-value does not by itself measure practical significance or probability of a hypothesis."
+  },
+  {
+    "id": "concept-177",
+    "topic": "Probability & statistics",
+    "priority": "P2",
+    "q": "What does correlation alone establish?",
+    "a": "Statistical association, not necessarily causation",
+    "distractors": [
+      "A proven causal mechanism",
+      "Identical measurements",
+      "Independence in every case"
+    ],
+    "explain": "Confounding, reverse causation and selection can create associations."
+  },
+  {
+    "id": "concept-178",
+    "topic": "Probability & statistics",
+    "priority": "P2",
+    "q": "What is statistical power?",
+    "a": "Probability of rejecting the null under a specified alternative",
+    "distractors": [
+      "Probability the alternative is true after a test",
+      "The number of observations with missing values",
+      "The significance threshold itself"
+    ],
+    "explain": "Power depends on effect size, sample size, variability and testing procedure."
+  },
+  {
+    "id": "concept-179",
+    "topic": "Probability & statistics",
+    "priority": "P2",
+    "q": "What is a bootstrap resample?",
+    "a": "A sample drawn with replacement from an observed sample",
+    "distractors": [
+      "The test set divided into fixed nonoverlapping partitions",
+      "An independent population sample collected from scratch",
+      "A randomized label permutation only"
+    ],
+    "explain": "Bootstrap intervals approximate sampling uncertainty when assumptions and resampling units are appropriate."
+  },
+  {
+    "id": "concept-180",
+    "topic": "Probability & statistics",
+    "priority": "P3",
+    "q": "Why adjust for multiple hypothesis tests?",
+    "a": "To control inflated false-positive risk across many comparisons",
+    "distractors": [
+      "To guarantee every hypothesis is false",
+      "To make all p-values zero",
+      "To remove sampling variability entirely"
+    ],
+    "explain": "Procedures such as Holm or Benjamini-Hochberg target different error-rate definitions."
+  },
+  {
+    "id": "concept-181",
+    "topic": "Machine learning fundamentals",
+    "priority": "P1",
+    "q": "How does supervised learning differ from unsupervised learning?",
+    "a": "Supervised learning uses target labels; unsupervised learning seeks structure without those labels",
+    "distractors": [
+      "Both always require clinical labels",
+      "Unsupervised learning cannot use any data",
+      "Supervised learning never predicts missing labels"
+    ],
+    "explain": "The learning objective and available supervision determine the approach."
+  },
+  {
+    "id": "concept-182",
+    "topic": "Machine learning fundamentals",
+    "priority": "P1",
+    "q": "What is overfitting?",
+    "a": "Learning sample-specific noise or patterns that fail to generalize",
+    "distractors": [
+      "Achieving low error on truly independent data",
+      "Reducing model complexity too much only",
+      "Using any validation set"
+    ],
+    "explain": "Compare training and independent validation performance and use suitable regularization or simpler models."
+  },
+  {
+    "id": "concept-183",
+    "topic": "Machine learning fundamentals",
+    "priority": "P1",
+    "q": "What is the role of a validation set?",
+    "a": "Guide model and hyperparameter selection without using the final test set",
+    "distractors": [
+      "Fit every model parameter by default",
+      "Serve as an untouched final test while repeatedly tuning on it",
+      "Guarantee no distribution shift"
+    ],
+    "explain": "Repeatedly consulting the final test set turns it into a model-selection resource."
+  },
+  {
+    "id": "concept-184",
+    "topic": "Machine learning fundamentals",
+    "priority": "P1",
+    "q": "What does regularization aim to do?",
+    "a": "Constrain or penalize model complexity to improve generalization",
+    "distractors": [
+      "Guarantee zero training error",
+      "Remove all features permanently",
+      "Ensure every parameter is identical"
+    ],
+    "explain": "Examples include weight penalties, early stopping and other complexity controls."
+  },
+  {
+    "id": "concept-185",
+    "topic": "Machine learning fundamentals",
+    "priority": "P1",
+    "q": "What is transfer learning?",
+    "a": "Adapt features or weights learned from a prior task to a new task",
+    "distractors": [
+      "Copy test labels into training",
+      "Train a model without using data",
+      "Always freeze the entire network forever"
+    ],
+    "explain": "Pretraining can help when labeled samples are limited, but compare against appropriate baselines."
+  },
+  {
+    "id": "concept-186",
+    "topic": "Machine learning fundamentals",
+    "priority": "P1",
+    "q": "What is data leakage?",
+    "a": "Training or selection uses information unavailable at intended prediction time or from held-out data",
+    "distractors": [
+      "A model runs slowly",
+      "All missing data are imputed",
+      "A dataset includes multiple classes"
+    ],
+    "explain": "Leakage undermines the validity of evaluation even when the model score appears strong."
+  },
+  {
+    "id": "concept-187",
+    "topic": "Machine learning fundamentals",
+    "priority": "P2",
+    "q": "What is the difference between a parameter and a hyperparameter?",
+    "a": "Parameters are learned; hyperparameters govern the learning procedure or model configuration",
+    "distractors": [
+      "Hyperparameters must be learned by gradient descent; parameters must be fixed",
+      "They are always the same",
+      "Only parameters are ever numerical"
+    ],
+    "explain": "Learning rate and regularization coefficient are examples of hyperparameters, while weights are typical parameters."
+  },
+  {
+    "id": "concept-188",
+    "topic": "Machine learning fundamentals",
+    "priority": "P2",
+    "q": "What is gradient descent?",
+    "a": "Iteratively update parameters in the negative gradient direction of an objective",
+    "distractors": [
+      "Randomly reorder labeled examples without optimization",
+      "Calculate only the model's final confusion matrix",
+      "Always find the global optimum in nonconvex problems"
+    ],
+    "explain": "Step sizes matter; stochastic variants estimate gradients from mini-batches."
+  },
+  {
+    "id": "concept-189",
+    "topic": "Machine learning fundamentals",
+    "priority": "P2",
+    "q": "What is class imbalance?",
+    "a": "Unequal prevalence of target classes",
+    "distractors": [
+      "Features measured in different numerical units",
+      "A model with unequal layers",
+      "Every class has the same sample count"
+    ],
+    "explain": "Evaluate per-class performance and select methods and thresholds aligned with the task."
+  },
+  {
+    "id": "concept-190",
+    "topic": "Machine learning fundamentals",
+    "priority": "P3",
+    "q": "Why can distribution shift harm a deployed model?",
+    "a": "Deployment data differ from the conditions represented in training",
+    "distractors": [
+      "Every domain shift improves accuracy",
+      "Models no longer use features",
+      "Training labels are automatically corrected at deployment"
+    ],
+    "explain": "Monitor performance across sites and populations and evaluate on relevant external cohorts."
+  },
+  {
+    "id": "concept-191",
+    "topic": "Model evaluation & research methods",
+    "priority": "P1",
+    "q": "What is sensitivity in binary classification?",
+    "a": "True positives divided by all actual positives",
+    "distractors": [
+      "True positives divided by all predicted positives",
+      "True negatives divided by all actual negatives",
+      "All correct predictions divided by all cases"
+    ],
+    "explain": "Sensitivity is also recall for the positive class."
+  },
+  {
+    "id": "concept-192",
+    "topic": "Model evaluation & research methods",
+    "priority": "P1",
+    "q": "What is precision in binary classification?",
+    "a": "True positives divided by all predicted positives",
+    "distractors": [
+      "True positives divided by all actual positives",
+      "False positives divided by all actual negatives",
+      "True negatives divided by all predicted negatives"
+    ],
+    "explain": "Precision measures how many positive predictions are correct and depends on prevalence."
+  },
+  {
+    "id": "concept-193",
+    "topic": "Model evaluation & research methods",
+    "priority": "P1",
+    "q": "What is specificity?",
+    "a": "True negatives divided by all actual negatives",
+    "distractors": [
+      "True positives divided by all actual positives",
+      "All positive predictions divided by sample count",
+      "True positives divided by positive predictions"
+    ],
+    "explain": "Specificity is the true-negative rate."
+  },
+  {
+    "id": "concept-194",
+    "topic": "Model evaluation & research methods",
+    "priority": "P1",
+    "q": "Why split medical image data by patient rather than by image?",
+    "a": "Prevent correlated images from one patient occurring in training and evaluation",
+    "distractors": [
+      "Ensure every fold has exactly the same image count",
+      "Guarantee perfect labels",
+      "Increase the number of independent patients"
+    ],
+    "explain": "The unit of generalization often is the patient, not each image."
+  },
+  {
+    "id": "concept-195",
+    "topic": "Model evaluation & research methods",
+    "priority": "P1",
+    "q": "What is a research baseline?",
+    "a": "A reference method evaluated under the same protocol for comparison",
+    "distractors": [
+      "A model trained on the test set",
+      "The highest score selected after repeated test tuning",
+      "A guarantee that a proposed model is novel"
+    ],
+    "explain": "A strong simple baseline clarifies whether added complexity is justified."
+  },
+  {
+    "id": "concept-196",
+    "topic": "Model evaluation & research methods",
+    "priority": "P1",
+    "q": "What makes a research hypothesis testable?",
+    "a": "It specifies measurable predictions or evidence that could challenge it",
+    "distractors": [
+      "It is impossible to disprove",
+      "It guarantees the desired result by definition",
+      "It contains no measurable outcome"
+    ],
+    "explain": "State the question, variables, evaluation criteria and plausible disconfirming evidence."
+  },
+  {
+    "id": "concept-197",
+    "topic": "Model evaluation & research methods",
+    "priority": "P2",
+    "q": "What does an ablation study assess?",
+    "a": "The contribution of a component by changing or removing it under controlled conditions",
+    "distractors": [
+      "The final model's parameter count only",
+      "The number of papers citing a project",
+      "Every possible training split at once"
+    ],
+    "explain": "Keep comparable settings where feasible so changes can be attributed more clearly."
+  },
+  {
+    "id": "concept-198",
+    "topic": "Model evaluation & research methods",
+    "priority": "P2",
+    "q": "Why use nested cross-validation for model selection and evaluation?",
+    "a": "Separate internal tuning from outer evaluation to reduce selection bias",
+    "distractors": [
+      "Ensure every image appears in every test fold",
+      "Eliminate all computational cost",
+      "Optimize the held-out test labels directly"
+    ],
+    "explain": "Each outer split is evaluated after tuning only within its training subset."
+  },
+  {
+    "id": "concept-199",
+    "topic": "Model evaluation & research methods",
+    "priority": "P2",
+    "q": "What does calibration describe?",
+    "a": "Agreement between predicted probabilities and empirical event frequencies",
+    "distractors": [
+      "Accuracy of image file timestamps",
+      "Whether model parameters are all integers",
+      "Whether every prediction exceeds 0.5"
+    ],
+    "explain": "A calibrated probability of about 0.8 should correspond to about 80% observed positives among comparable predictions."
+  },
+  {
+    "id": "concept-200",
+    "topic": "Model evaluation & research methods",
+    "priority": "P3",
+    "q": "Why is external validation valuable in computational pathology?",
+    "a": "It tests transfer to independent acquisition conditions or populations",
+    "distractors": [
+      "It guarantees universal future performance",
+      "It replaces reporting uncertainty",
+      "It permits pooling test labels into training before evaluation"
+    ],
+    "explain": "Independent cohorts can expose staining, scanner and population differences overlooked in internal validation."
+  }
+]
