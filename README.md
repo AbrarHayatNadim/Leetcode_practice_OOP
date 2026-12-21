@@ -13,6 +13,10 @@ A public 300-problem Python and Java study workspace for CS / ML PhD interviews.
 - 200 independent concept flashcards and multiple-choice questions in 20 decks; topic and priority filters, recall progress, quiz feedback and missed-question retry. Problem-level interview Q&A remains in the 300 lessons.
 - Personal priority tiers are study recommendations, not an assertion that every interview will cover these problems.
 
+## Bengali complexity classroom
+
+Open **Complexity (বাংলা)** to study 23 lessons with worked examples, Python and Java snippets, correctness proofs, a 15-pattern operation-count simulator, a growth comparison chart, and 20 Bengali practice questions. The independent course stores progress in this browser. Content is in `dist/assets/complexity-data.js`; UI and styles are in `dist/assets/complexity-bn.js` and `dist/assets/complexity-bn.css`. The two original Noto Sans Bengali font files are bundled under SIL OFL 1.1 with their distribution license in `dist/assets/fonts/NOTO-LICENSE.txt`.
+
 ## Attribution
 
 The first 34 lessons use original code. Most additional code implementations are adapted from the MIT-licensed [walkccc/LeetCode](https://github.com/walkccc/LeetCode) by Peng-Yu Chen (copyright 2022). The exact source per language is recorded in `dist/assets/problems.json`; individual downloaded source code includes its attribution. See `WALKCCC-LICENSE.txt`. The study explanations, examples, interview questions, and media are independently authored. The official problem statement is linked by name rather than reproduced in full.
