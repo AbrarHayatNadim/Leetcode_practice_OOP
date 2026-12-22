@@ -1,4 +1,4 @@
-# Nadim's PhD Interview Lab
+# Nadim's Lab
 
 A public 300-problem Python and Java study workspace for CS / ML PhD interviews.
 
